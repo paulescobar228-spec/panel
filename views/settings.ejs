@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.4/css/boxicons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/settings.css">
+    <title>Панель модерации</title>
+</head>
+<body>
+    <!-- Навигационная панель -->
+    <nav class="navbar">
+        <div class="navbar__logo">
+            <button id="sidebarToggle" class="sidebar-toggle">
+                <i class="bx bx-menu"></i>
+            </button>
+            <a href="/" class="navbar__logo-link">
+                <img src="https://i.imgur.com/lhJUABf.png" alt="Логотип" class="navbar__logo-image">
+                <span class="navbar__logo-text">Keeper Inc.</span>
+            </a>
+        </div>
+
+        <div class="navbar__actions">
+            <button class="navbar__action-btn" id="darkModeToggle">
+                <i class="bx bx-sun" id="darkLightIcon"></i>
+            </button>
+            
+            <div class="navbar__notifications">
+                <button class="navbar__action-btn" id="notificationBtn">
+                    <i class="bx bx-bell"></i>
+                    <span class="notification-badge"></span>
+                </button>
+                
+                <div class="notifications-popup" id="notificationsPopup">
+                    <div class="notifications-header">
+                        <h3>Уведомления</h3>
+                        <button class="close-btn" id="closeNotifications">
+                            <i class="bx bx-x"></i>
+                        </button>
+                    </div>
+                    <div class="notifications-content">
+                        <div class="notification-item">
+                            <i class="bx bx-info-circle"></i>
+                            <p>Добро пожаловать в обновленную панель модерации</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="/profile" class="navbar__profile">
+                <img src="<%= avatarUrl %>" alt="Профиль" class="navbar__profile-image">
+            </a>
+        </div>
+    </nav>
+
+    <!-- Боковая панель -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__content">
+            <div class="sidebar__menu">
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Основное</h3>
+                    <ul class="sidebar__nav">
+                        <li class="sidebar__nav-item">
+                            <a href="/main" class="sidebar__nav-link">
+                                <i class="bx bx-home-alt"></i>
+                                <span>Главная</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/profile" class="sidebar__nav-link">
+                                <i class="bx bx-user"></i>
+                                <span>Профиль</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Модерация</h3>
+                    <ul class="sidebar__nav">
+                        <li class="sidebar__nav-item">
+                            <a href="https://logs.keeper-nexus.com" class="sidebar__nav-link">
+                                <i class="bx bx-list-ul"></i>
+                                <span>Логи Discord</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/inactive-form" class="sidebar__nav-link">
+                                <i class="bx bx-time"></i>
+                                <span>Неактивы</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/gmpanel" class="sidebar__nav-link">
+                                <i class="bx bx-shield"></i>
+                                <span>Панель Гл. Мод.</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/verified-moderators" class="sidebar__nav-link">
+                                <i class="bx bx-check-shield"></i>
+                                <span>Вериф. Аккаунты</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Система</h3>
+                    <ul class="sidebar__nav">
+                        <li class="sidebar__nav-item">
+                            <a href="/settings" class="sidebar__nav-link">
+                                <i class="bx bx-cog"></i>
+                                <span>Настройки</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar__footer">
+                <button class="sidebar__pin-btn" id="pinSidebar">
+                    <i class="bx bx-pin"></i>
+                    <span>Закрепить</span>
+                </button>
+                <button class="sidebar__unpin-btn" id="unpinSidebar">
+                    <i class="bx bx-unpin"></i>
+                    <span>Открепить</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Уведомление о сохранении -->
+    <div class="notification" id="saveNotification">
+        <div class="notification__icon">
+            <i class="bx bx-check"></i>
+        </div>
+        <div class="notification__content">
+            <p class="notification__message">Изменения сохранены успешно!</p>
+            <div class="notification__progress">
+                <div class="notification__progress-bar"></div>
+            </div>
+        </div>
+        <button class="notification__close">
+            <i class="bx bx-x"></i>
+        </button>
+    </div>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Панель модерации</h1>
+            <p class="page-subtitle">Управление профилем</p>
+        </div>
+
+        <div class="account-settings-card">
+            <div class="card-header">
+                <h2 class="card-title">Настройки аккаунта</h2>
+            </div>
+            <div class="card-body">
+                <form action="/update-settings" method="POST" id="settingsForm">
+                    <div class="form-group">
+                        <label for="nickname" class="form-label">Имя:</label>
+                        <div class="form-input-wrapper">
+                            <i class="bx bx-user form-icon"></i>
+                            <input type="text" name="nickname" id="nickname" class="form-input" value="<%= user.nickname %>">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vkLink" class="form-label">Ссылка на ВКонтакте:</label>
+                        <div class="form-input-wrapper">
+                            <i class="bx bxl-vk form-icon"></i>
+                            <input type="text" name="vkLink" id="vkLink" class="form-input" value="<%= user.vkLink %>">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bx bx-save"></i>
+                        Сохранить изменения
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="account-info-card">
+            <div class="card-header">
+                <h2 class="card-title">Информация об аккаунте</h2>
+            </div>
+            <div class="card-body">
+                <div class="info-group">
+                    <div class="info-label">Дата создания аккаунта:</div>
+                    <div class="info-value"><%= new Date(user.appointmentDate).toLocaleString("ru-RU") %></div>
+                </div>
+                
+                <div class="info-group">
+                    <div class="info-label">Номер аккаунта:</div>
+                    <div class="info-value account-id"><%= user._id %></div>
+                </div>
+                
+                <div class="info-group">
+                    <div class="info-label">Доступ к панели главной модерации:</div>
+                    <div class="info-value">
+                        <% if (user.verifiedGM) { %>
+                            <span class="status-badge status-active">
+                                <i class="bx bx-check"></i> Имеется доступ
+                            </span>
+                        <% } else { %>
+                            <span class="status-badge status-inactive">
+                                <i class="bx bx-x"></i> Нет доступа
+                            </span>
+                        <% } %>
+                    </div>
+                </div>
+                
+                <div class="info-group">
+                    <div class="info-label">Доступ к логам Discord:</div>
+                    <div class="info-value">
+                        <% if (user.verifiedLog) { %>
+                            <span class="status-badge status-active">
+                                <i class="bx bx-check"></i> Имеется доступ
+                            </span>
+                        <% } else { %>
+                            <span class="status-badge status-inactive">
+                                <i class="bx bx-x"></i> Нет доступа
+                            </span>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // DOM Elements
+        const body = document.querySelector('body');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const pinSidebar = document.getElementById('pinSidebar');
+        const unpinSidebar = document.getElementById('unpinSidebar');
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkLightIcon = document.getElementById('darkLightIcon');
+        const notificationBtn = document.getElementById('notificationBtn');
+        const notificationsPopup = document.getElementById('notificationsPopup');
+        const closeNotifications = document.getElementById('closeNotifications');
+        const settingsForm = document.getElementById('settingsForm');
+        const saveNotification = document.getElementById('saveNotification');
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-theme');
+            darkLightIcon.classList.replace('bx-sun', 'bx-moon');
+        }
+
+        // Check for saved sidebar state
+        const sidebarState = localStorage.getItem('sidebarState');
+        if (sidebarState === 'collapsed') {
+            sidebar.classList.add('collapsed');
+        }
+
+        // Toggle sidebar
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('show');
+        });
+
+        // Pin sidebar
+        pinSidebar.addEventListener('click', () => {
+            sidebar.classList.remove('collapsed');
+            localStorage.setItem('sidebarState', 'expanded');
+        });
+
+        // Unpin sidebar
+        unpinSidebar.addEventListener('click', () => {
+            sidebar.classList.add('collapsed');
+            localStorage.setItem('sidebarState', 'collapsed');
+        });
+
+        // Toggle dark mode
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            
+            if (body.classList.contains('dark-theme')) {
+                darkLightIcon.classList.replace('bx-sun', 'bx-moon');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                darkLightIcon.classList.replace('bx-moon', 'bx-sun');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Toggle notifications popup
+        notificationBtn.addEventListener('click', () => {
+            notificationsPopup.classList.toggle('show');
+        });
+
+        // Close notifications popup
+        closeNotifications.addEventListener('click', () => {
+            notificationsPopup.classList.remove('show');
+        });
+
+        // Close notifications when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!notificationBtn.contains(e.target) && !notificationsPopup.contains(e.target)) {
+                notificationsPopup.classList.remove('show');
+            }
+        });
+
+        // Form submission and notification
+        settingsForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show notification
+            saveNotification.classList.add('show');
+            
+            // Start progress bar animation
+            const progressBar = saveNotification.querySelector('.notification__progress-bar');
+            progressBar.style.width = '0';
+            setTimeout(() => {
+                progressBar.style.width = '100%';
+            }, 50);
+            
+            // Hide notification after 5 seconds
+            setTimeout(() => {
+                saveNotification.classList.remove('show');
+                // Submit the form after animation
+                settingsForm.submit();
+            }, 5000);
+        });
+
+        // Close notification button
+        const notificationClose = document.querySelector('.notification__close');
+        notificationClose.addEventListener('click', () => {
+            saveNotification.classList.remove('show');
+        });
+
+        // Responsive behavior for smaller screens
+        window.addEventListener('resize', () => {
+            if (window.innerWidth < 992) {
+                sidebar.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

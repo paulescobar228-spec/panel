@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://i.imgur.com/lhJUABf.png" type="image/svg"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+    <title>Панель модерации</title>
+    <link rel="stylesheet" href="/css/inactive_req.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar__logo">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="bx bx-menu"></i>
+            </button>
+            <a href="/" class="navbar__logo-link">
+                <img src="https://i.imgur.com/lhJUABf.png" alt="Keeper Inc." class="navbar__logo-image">
+                <span class="navbar__logo-text">Keeper Inc.</span>
+            </a>
+        </div>
+
+        <div class="navbar__actions">
+            <button class="navbar__action-btn" id="themeToggle">
+                <i class="bx bx-sun"></i>
+            </button>
+            
+            <div class="navbar__notifications">
+                <button class="navbar__action-btn" id="notificationBtn">
+                    <i class="bx bx-bell"></i>
+                    <span class="notification-badge"></span>
+                </button>
+                
+                <div class="notifications-popup" id="notificationsPopup">
+                    <div class="notifications-header">
+                        <h3>Уведомления</h3>
+                        <button class="close-btn" id="closeNotifications">
+                            <i class="bx bx-x"></i>
+                        </button>
+                    </div>
+                    <div class="notifications-content">
+                        <div class="notification-item">
+                            <i class="bx bx-info-circle"></i>
+                            <p>Добро пожаловать в обновленную панель модерации</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navbar__profile">
+                <a href="/profile">
+                    <img src="<%= avatarUrl %>" alt="Профиль" class="navbar__profile-image">
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__content">
+            <div class="sidebar__menu">
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Навигация</h3>
+                    <ul class="sidebar__nav">
+                        <li class="sidebar__nav-item">
+                            <a href="/main" class="sidebar__nav-link">
+                                <i class="bx bx-home-alt"></i>
+                                <span>Главная</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/profile" class="sidebar__nav-link">
+                                <i class="bx bx-user"></i>
+                                <span>Профиль</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Модерация</h3>
+                    <ul class="sidebar__nav">
+                        <li class="sidebar__nav-item">
+                            <a href="https://logs.keeper-nexus.com" class="sidebar__nav-link">
+                                <i class="bx bx-list-ul"></i>
+                                <span>Логи Discord</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/inactive-form" class="sidebar__nav-link active">
+                                <i class="bx bx-user-x"></i>
+                                <span>Неактивы</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/gmpanel" class="sidebar__nav-link">
+                                <i class="bx bx-shield"></i>
+                                <span>Панель Гл. Мод.</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/verified-moderators" class="sidebar__nav-link">
+                                <i class="bx bx-check-shield"></i>
+                                <span>Вериф. Аккаунты</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Система</h3>
+                    <ul class="sidebar__nav">
+                        <li class="sidebar__nav-item">
+                            <a href="/settings" class="sidebar__nav-link">
+                                <i class="bx bx-cog"></i>
+                                <span>Настройки</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar__footer">
+                <button class="sidebar__pin-btn" id="pinSidebar">
+                    <i class="bx bx-pin"></i>
+                    <span>Закрепить</span>
+                </button>
+                <button class="sidebar__unpin-btn" id="unpinSidebar">
+                    <i class="bx bx-unpin"></i>
+                    <span>Открепить</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Неактивы</h1>
+            <p class="page-subtitle">Управление запросами на неактивность</p>
+        </div>
+
+        <% if (notification) { %>
+        <div class="system-notification <%= notification.type === 'success' ? 'success' : 'error' %>">
+            <div class="system-notification__icon">
+                <i class="<%= notification.type === 'success' ? 'bx bx-check-circle' : 'bx bx-error-circle' %>"></i>
+            </div>
+            <div class="system-notification__content">
+                <p><%= notification.message %></p>
+            </div>
+            <div class="system-notification__timer">
+                <span class="timer">5</span>
+            </div>
+        </div>
+        <% } %>
+
+        <div class="data-card">
+            <div class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Пользователь</th>
+                            <th>Дата начала</th>
+                            <th>Дата окончания</th>
+                            <th>Причина</th>
+                            <th>Статус</th>
+                            <th>Причина отказа</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% inactiveRequests.forEach(request => { %>
+                        <tr>
+                            <td class="user-cell"><%= request.nickname %></td>
+                            <td><%= new Date(request.startDate).toLocaleDateString('ru') %></td>
+                            <td><%= new Date(request.endDate).toLocaleDateString('ru') %></td>
+                            <td class="reason-cell">
+                                <div class="reason-tooltip">
+                                    <span class="reason-text"><%= request.reason %></span>
+                                    <span class="reason-tooltip-text"><%= request.reason %></span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="status-badge status-<%= request.status %>">
+                                    <%= request.status === 'approved' ? 'Одобрено' : request.status === 'rejected' ? 'Отклонено' : 'В ожидании' %>
+                                </span>
+                            </td>
+                            <td class="rejection-reason">
+                                <% if (request.status === 'rejected') { %>
+                                <%= request.rejectionReason %>
+                                <% } %>
+                            </td>
+                            <td class="actions-cell">
+                                <% if (request.status === 'pending') { %>
+                                <div class="action-buttons">
+                                    <button class="btn btn-approve" onclick="location.href='/approve-request/<%= request._id %>'">
+                                        <i class="bx bx-check"></i> Одобрить
+                                    </button>
+                                    <button class="btn btn-reject" onclick="showRejectionForm('<%= request._id %>')">
+                                        <i class="bx bx-x"></i> Отклонить
+                                    </button>
+                                </div>
+                                <% } %>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Rejection Form Modal -->
+    <div class="modal" id="rejection-form">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Отклонение запроса</h3>
+                <button class="modal-close" onclick="hideRejectionForm()">
+                    <i class="bx bx-x"></i>
+                </button>
+            </div>
+            <form action="/reject-request" method="POST">
+                <input type="hidden" name="requestId" id="requestId">
+                <div class="form-group">
+                    <label for="reason">Причина отказа:</label>
+                    <textarea name="reason" id="reason" rows="4" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" onclick="hideRejectionForm()">Отмена</button>
+                    <button type="submit" class="btn btn-confirm">Отправить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const body = document.querySelector('body');
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark-theme') {
+            body.classList.add('dark-theme');
+            themeIcon.classList.replace('bx-sun', 'bx-moon');
+        }
+        
+        // Theme toggle functionality
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            
+            if (body.classList.contains('dark-theme')) {
+                themeIcon.classList.replace('bx-sun', 'bx-moon');
+                localStorage.setItem('theme', 'dark-theme');
+            } else {
+                themeIcon.classList.replace('bx-moon', 'bx-sun');
+                localStorage.setItem('theme', 'light-theme');
+            }
+        });
+        
+        // Sidebar Toggle
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const pinSidebar = document.getElementById('pinSidebar');
+        const unpinSidebar = document.getElementById('unpinSidebar');
+        
+        // Load sidebar state
+        const sidebarState = localStorage.getItem('sidebarState');
+        if (sidebarState === 'collapsed') {
+            sidebar.classList.add('collapsed');
+        }
+        
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('show');
+        });
+        
+        pinSidebar.addEventListener('click', () => {
+            sidebar.classList.add('collapsed', 'hoverable');
+            localStorage.setItem('sidebarState', 'collapsed');
+        });
+        
+        unpinSidebar.addEventListener('click', () => {
+            sidebar.classList.remove('collapsed', 'hoverable');
+            localStorage.setItem('sidebarState', 'expanded');
+        });
+        
+        sidebar.addEventListener('mouseenter', () => {
+            if (sidebar.classList.contains('hoverable')) {
+                sidebar.classList.remove('collapsed');
+            }
+        });
+        
+        sidebar.addEventListener('mouseleave', () => {
+            if (sidebar.classList.contains('hoverable')) {
+                sidebar.classList.add('collapsed');
+            }
+        });
+        
+        // Notifications popup
+        const notificationBtn = document.getElementById('notificationBtn');
+        const notificationsPopup = document.getElementById('notificationsPopup');
+        const closeNotifications = document.getElementById('closeNotifications');
+        
+        notificationBtn.addEventListener('click', () => {
+            notificationsPopup.classList.toggle('show');
+        });
+        
+        closeNotifications.addEventListener('click', () => {
+            notificationsPopup.classList.remove('show');
+        });
+        
+        // Rejection form modal
+        function showRejectionForm(requestId) {
+            document.getElementById('rejection-form').classList.add('show');
+            document.getElementById('overlay').classList.add('show');
+            document.getElementById('requestId').value = requestId;
+        }
+        
+        function hideRejectionForm() {
+            document.getElementById('rejection-form').classList.remove('show');
+            document.getElementById('overlay').classList.remove('show');
+        }
+        
+        // Notification timer
+        document.addEventListener('DOMContentLoaded', function() {
+            const notification = document.querySelector('.system-notification');
+            if (notification) {
+                let timer = 5;
+                const timerElement = notification.querySelector('.timer');
+                
+                const countdown = setInterval(() => {
+                    timer--;
+                    timerElement.textContent = timer;
+                    if (timer <= 0) {
+                        clearInterval(countdown);
+                        notification.classList.add('hide');
+                        setTimeout(() => {
+                            notification.remove();
+                        }, 500);
+                    }
+                }, 1000);
+            }
+        });
+        
+        // Responsive checks
+        window.addEventListener('resize', () => {
+            if (window.innerWidth < 992) {
+                sidebar.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

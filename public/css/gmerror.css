@@ -1,0 +1,649 @@
+/* Основные переменные и настройки */
+:root {
+  /* Основная цветовая схема */
+  --primary: #7c4dff;
+  --primary-light: #9e7bff;
+  --primary-dark: #3700b3;
+  --secondary: #03dac6;
+  --accent: #bb86fc;
+  
+  /* Функциональные цвета */
+  --success: #00c853;
+  --warning: #ffab00;
+  --error: #cf6679;
+  
+  /* Цвета фона и текста */
+  --bg-color: #0b0d17;
+  --bg-gradient-end: #1a1b26;
+  --bg-card: rgba(30, 30, 30, 0.85);
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  
+  /* Размеры и эффекты */
+  --border-radius: 12px;
+  --btn-radius: 8px;
+  --transition: 0.3s ease;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Сброс стилей и базовые настройки */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(to bottom, var(--bg-color) 0%, var(--bg-gradient-end) 100%);
+  color: var(--text-primary);
+  overflow: hidden;
+  height: 100vh;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Космическая сцена */
+.space-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Луна */
+.moon {
+  position: absolute;
+  top: 10vh;
+  left: 35vw;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #fffde7;
+  box-shadow: 0 0 40px rgba(255, 253, 231, 0.6);
+  animation: moonPulse 8s infinite alternate ease-in-out;
+}
+
+@keyframes moonPulse {
+  0% {
+      box-shadow: 0 0 30px rgba(255, 253, 231, 0.5);
+      transform: scale(1);
+  }
+  100% {
+      box-shadow: 0 0 60px rgba(255, 253, 231, 0.7);
+      transform: scale(1.05);
+  }
+}
+
+.moon__crater {
+  position: absolute;
+  background-color: #e0e0e0;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.moon__crater--1 {
+  top: 15px;
+  left: 40px;
+  width: 35px;
+  height: 35px;
+}
+
+.moon__crater--2 {
+  top: 60px;
+  left: 25px;
+  width: 25px;
+  height: 25px;
+}
+
+.moon__crater--3 {
+  top: 45px;
+  left: 70px;
+  width: 18px;
+  height: 18px;
+}
+
+/* Звезды */
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background-color: white;
+  animation: twinkle 3s infinite alternate ease-in-out;
+}
+
+.star--1 {
+  top: 15%;
+  left: 20%;
+  width: 3px;
+  height: 3px;
+  animation-delay: 0.5s;
+}
+
+.star--2 {
+  top: 25%;
+  left: 75%;
+  width: 4px;
+  height: 4px;
+  animation-delay: 1s;
+}
+
+.star--3 {
+  top: 60%;
+  left: 80%;
+  width: 2px;
+  height: 2px;
+  animation-delay: 1.5s;
+}
+
+.star--4 {
+  top: 70%;
+  left: 15%;
+  width: 3px;
+  height: 3px;
+  animation-delay: 2s;
+}
+
+.star--5 {
+  top: 35%;
+  left: 60%;
+  width: 4px;
+  height: 4px;
+  animation-delay: 2.5s;
+}
+
+@keyframes twinkle {
+  0% {
+      opacity: 0.4;
+      transform: scale(1);
+  }
+  100% {
+      opacity: 1;
+      transform: scale(1.2);
+  }
+}
+
+/* Астронавт */
+.astronaut {
+  position: absolute;
+  top: 60vh;
+  right: 20vw;
+  transform: scale(0.7);
+  animation: floating 8s infinite alternate ease-in-out;
+  z-index: 1;
+}
+
+@keyframes floating {
+  0% {
+      transform: scale(0.7) translateY(0px) rotate(0deg);
+  }
+  50% {
+      transform: scale(0.7) translateY(-20px) rotate(2deg);
+  }
+  100% {
+      transform: scale(0.7) translateY(0px) rotate(0deg);
+  }
+}
+
+.astronaut__body {
+  position: relative;
+  width: 120px;
+  height: 180px;
+  background-color: #e6e6e6;
+  border-radius: 60px;
+}
+
+.astronaut__backpack {
+  position: absolute;
+  top: 15px;
+  left: -10px;
+  width: 140px;
+  height: 120px;
+  background-color: #d8d8d8;
+  border-radius: 10px;
+  z-index: -1;
+}
+
+.astronaut__chest {
+  position: absolute;
+  top: 45px;
+  left: 25px;
+  width: 70px;
+  height: 70px;
+  background-color: #f5f5f5;
+  border-radius: 6px;
+}
+
+/* Руки астронавта */
+.astronaut__arm-left-1 {
+  position: absolute;
+  top: 50px;
+  left: -20px;
+  width: 30px;
+  height: 60px;
+  background-color: #e6e6e6;
+  border-radius: 30px;
+  transform: rotate(-30deg);
+  transform-origin: 0 0;
+}
+
+.astronaut__arm-left-2 {
+  position: absolute;
+  top: 102px;
+  left: -39px;
+  width: 30px;
+  height: 60px;
+  background-color: #e6e6e6;
+  border-radius: 30px;
+  transform: rotate(-10deg);
+  transform-origin: 0 0;
+}
+
+.astronaut__arm-right-1 {
+  position: absolute;
+  top: 50px;
+  right: -20px;
+  width: 30px;
+  height: 60px;
+  background-color: #e6e6e6;
+  border-radius: 30px;
+  transform: rotate(30deg);
+  transform-origin: 100% 0;
+}
+
+.astronaut__arm-right-2 {
+  position: absolute;
+  top: 102px;
+  right: -39px;
+  width: 30px;
+  height: 60px;
+  background-color: #e6e6e6;
+  border-radius: 30px;
+  transform: rotate(10deg);
+  transform-origin: 100% 0;
+}
+
+.astronaut__arm-thumb-left {
+  position: absolute;
+  top: 155px;
+  left: -50px;
+  width: 20px;
+  height: 25px;
+  background-color: #e6e6e6;
+  border-radius: 10px;
+  transform: rotate(-15deg);
+}
+
+.astronaut__arm-thumb-right {
+  position: absolute;
+  top: 155px;
+  right: -50px;
+  width: 20px;
+  height: 25px;
+  background-color: #e6e6e6;
+  border-radius: 10px;
+  transform: rotate(15deg);
+}
+
+.astronaut__wrist-left {
+  position: absolute;
+  top: 165px;
+  left: -53px;
+  width: 30px;
+  height: 30px;
+  background-color: #e6e6e6;
+  border-radius: 15px;
+}
+
+.astronaut__wrist-right {
+  position: absolute;
+  top: 165px;
+  right: -53px;
+  width: 30px;
+  height: 30px;
+  background-color: #e6e6e6;
+  border-radius: 15px;
+}
+
+/* Ноги астронавта */
+.astronaut__leg-left {
+  position: absolute;
+  top: 180px;
+  left: 15px;
+  width: 40px;
+  height: 80px;
+  background-color: #e6e6e6;
+  border-radius: 20px;
+}
+
+.astronaut__leg-right {
+  position: absolute;
+  top: 180px;
+  right: 15px;
+  width: 40px;
+  height: 80px;
+  background-color: #e6e6e6;
+  border-radius: 20px;
+}
+
+.astronaut__foot-left {
+  position: absolute;
+  top: 250px;
+  left: 0px;
+  width: 55px;
+  height: 25px;
+  background-color: #e6e6e6;
+  border-radius: 10px;
+  transform: rotate(10deg);
+}
+
+.astronaut__foot-right {
+  position: absolute;
+  top: 250px;
+  right: 0px;
+  width: 55px;
+  height: 25px;
+  background-color: #e6e6e6;
+  border-radius: 10px;
+  transform: rotate(-10deg);
+}
+
+/* Голова астронавта */
+.astronaut__head {
+  position: absolute;
+  top: -30px;
+  left: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #f5f5f5;
+  border-radius: 30px;
+}
+
+.astronaut__head-visor-flare {
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+}
+
+.astronaut__head-visor-flare--1 {
+  top: 15px;
+  left: 15px;
+  width: 12px;
+  height: 12px;
+}
+
+.astronaut__head-visor-flare--2 {
+  top: 25px;
+  left: 35px;
+  width: 8px;
+  height: 8px;
+}
+
+/* Шнур астронавта */
+.astronaut__cord {
+  position: absolute;
+  top: 80px;
+  left: 95px;
+  z-index: -1;
+}
+
+/* Блок с ошибкой */
+.error-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 500px;
+  z-index: 2;
+  animation: fadeIn 1.5s ease-in-out, pulse 4s infinite ease-in-out 1.5s;
+}
+
+.error-content {
+  background-color: var(--bg-card);
+  border-radius: var(--border-radius);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.error-header {
+  margin-bottom: 1.5rem;
+}
+
+.error-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--error);
+  margin-bottom: 0.5rem;
+  position: relative;
+  display: inline-block;
+}
+
+.error-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 4px;
+  background-color: var(--primary);
+  border-radius: 2px;
+}
+
+.error-description {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.error-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Кнопки */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: var(--btn-radius);
+  transition: all var(--transition);
+  border: none;
+  outline: none;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(124, 77, 255, 0.35);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-light);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(124, 77, 255, 0.5);
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+}
+
+/* Логотип */
+.logo {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+.logo img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  transition: transform var(--transition);
+}
+
+.logo img:hover {
+  transform: scale(1.1);
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  0% {
+      opacity: 0;
+  }
+  100% {
+      opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0% {
+      transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+      transform: translate(-50%, -50%) scale(1.02);
+  }
+  100% {
+      transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Адаптивность */
+@media screen and (max-width: 768px) {
+  .moon {
+      top: 15vh;
+      left: 40vw;
+      width: 100px;
+      height: 100px;
+  }
+  
+  .astronaut {
+      top: 65vh;
+      right: 5vw;
+      transform: scale(0.5);
+  }
+  
+  @keyframes floating {
+      0% {
+          transform: scale(0.5) translateY(0px) rotate(0deg);
+      }
+      50% {
+          transform: scale(0.5) translateY(-20px) rotate(2deg);
+      }
+      100% {
+          transform: scale(0.5) translateY(0px) rotate(0deg);
+      }
+  }
+  
+  .error-title {
+      font-size: 2rem;
+  }
+  
+  .error-description {
+      font-size: 1rem;
+  }
+  
+  .logo img {
+      width: 80px;
+      height: 80px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .error-content {
+      padding: 1.5rem;
+  }
+  
+  .error-actions {
+      flex-direction: column;
+      gap: 0.8rem;
+  }
+  
+  .logo img {
+      width: 60px;
+      height: 60px;
+  }
+}
+
+/* Добавлены улучшенные эффекты */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%);
+  transform-origin: 50% 50%;
+}
+
+.btn:focus:not(:active)::after {
+  animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+      transform: scale(0, 0);
+      opacity: 0.5;
+  }
+  20% {
+      transform: scale(25, 25);
+      opacity: 0.3;
+  }
+  100% {
+      opacity: 0;
+      transform: scale(40, 40);
+  }
+}
+
+/* Дополнительный астральный эффект для фона */
+body:before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 30%, rgba(124, 77, 255, 0.05), transparent 70%);
+  z-index: 1;
+}

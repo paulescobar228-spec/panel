@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель главного модератора</title>
+    <link rel="shortcut icon" href="https://i.imgur.com/lhJUABf.png" type="image/svg"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/inactive_acc.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar__logo">
+            <button id="sidebarToggle" class="navbar__menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="/" class="navbar__logo-link">
+                <img src="https://i.imgur.com/lhJUABf.png" alt="Logo" class="navbar__logo-image">
+                <span class="navbar__logo-text">Keeper Inc.</span>
+            </a>
+        </div>
+        
+        <div class="navbar__actions">
+            <button class="navbar__action-btn" id="themeToggle">
+                <i class="fas fa-sun" id="themeIcon"></i>
+            </button>
+            
+            <div class="navbar__notifications">
+                <button class="navbar__action-btn" id="notificationsBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge"></span>
+                </button>
+                
+                <div class="notifications-popup" id="notificationsPopup">
+                    <div class="notifications-header">
+                        <h3>Уведомления</h3>
+                        <button class="close-btn" id="closeNotifications">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="notifications-content">
+                        <div class="notification-item">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Добро пожаловать в обновленную панель модерации</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navbar__profile">
+                <a href="/profile">
+                    <img src="<%= avatarUrl %>" alt="Profile" class="navbar__profile-image">
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__content">
+            <ul class="sidebar__menu">
+                <li class="sidebar__section">
+                    <h3 class="sidebar__section-title">Главное</h3>
+                    <ul>
+                        <li class="sidebar__nav-item">
+                            <a href="/main" class="sidebar__nav-link">
+                                <i class="fas fa-home"></i>
+                                <span>Главная</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/profile" class="sidebar__nav-link">
+                                <i class="fas fa-user"></i>
+                                <span>Профиль</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                
+                <li class="sidebar__section">
+                    <h3 class="sidebar__section-title">Инструменты</h3>
+                    <ul>
+                        <li class="sidebar__nav-item">
+                            <a href="https://logs.keeper-nexus.com" class="sidebar__nav-link">
+                                <i class="fas fa-list-alt"></i>
+                                <span>Логи Discord</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/inactive-form" class="sidebar__nav-link">
+                                <i class="fas fa-user-clock"></i>
+                                <span>Неактивы</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/gmpanel" class="sidebar__nav-link active">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Панель Гл. Мод.</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/verified-moderators" class="sidebar__nav-link">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Вериф. Аккаунты</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                
+                <li class="sidebar__section">
+                    <h3 class="sidebar__section-title">Настройки</h3>
+                    <ul>
+                        <li class="sidebar__nav-item">
+                            <a href="/settings" class="sidebar__nav-link">
+                                <i class="fas fa-cog"></i>
+                                <span>Настройки</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <div class="sidebar__footer">
+                <button class="sidebar__pin-btn" id="pinSidebar">
+                    <i class="fas fa-thumbtack"></i>
+                    <span>Закрепить</span>
+                </button>
+                <button class="sidebar__unpin-btn" id="unpinSidebar">
+                    <i class="fas fa-thumbtack fa-rotate-90"></i>
+                    <span>Открепить</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="page-header">
+            <h1 class="page-title">Панель Главной Модерации</h1>
+            <p class="page-subtitle">Неподтвержденные аккаунты</p>
+        </header>
+        
+        <section class="content-section">
+            <% if (unverifiedUsers.length > 0) { %>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Discord ID</th>
+                                <th>Никнейм</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% unverifiedUsers.forEach(user => { %>
+                                <tr>
+                                    <td><%= user.discordId %></td>
+                                    <td><%= user.nickname %></td>
+                                    <td>
+                                        <button class="btn btn-primary start-confirmation" data-target="#form-<%= user._id %>">
+                                            Начать подтверждение
+                                        </button>
+                                        
+                                        <!-- Форма подтверждения -->
+                                        <div class="confirmation-form" id="form-<%= user._id %>">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h2 class="card-title">Форма на подтверждение</h2>
+                                                    <button class="close-btn form-close-btn">
+                                                        <i class="fas fa-times"></i>
+                                                    </button>
+                                                </div>
+                                                <div class="card-body">
+                                                    <form action="/verify-account/<%= user._id %>" method="POST">
+                                                        <div class="form-group">
+                                                            <label for="nickname">Игровой никнейм модератора:</label>
+                                                            <input type="text" class="form-control" id="nickname" name="nickname" placeholder="Введите игровой никнейм">
+                                                        </div>
+                                                        
+                                                        <div class="form-group">
+                                                            <label for="moderatorLevel">Уровень модератора:</label>
+                                                            <input type="number" class="form-control" id="moderatorLevel" name="moderatorLevel" placeholder="Введите уровень модератора">
+                                                        </div>
+                                                        
+                                                        <div class="form-group">
+                                                            <label for="appointmentDate">Дата постановления:</label>
+                                                            <input type="date" class="form-control" id="appointmentDate" name="appointmentDate">
+                                                        </div>
+                                                        
+                                                        <div class="form-group">
+                                                            <label for="server">Сервер:</label>
+                                                            <select class="form-control" id="server" name="server">
+                                                                <option value="Южный Округ">Южный Округ</option>
+                                                                <option value="Северный Округ">Северный Округ</option>
+                                                                <option value="Восточный Округ">Восточный Округ</option>
+                                                                <option value="Западный Округ">Западный Округ</option>
+                                                                <option value="Приморский Округ">Приморский Округ</option>
+                                                                <option value="Федеральный Округ">Федеральный Округ</option>
+                                                                <option value="Arizona Chandler">Arizona Chandler</option>
+                                                                <option value="Arizona Chandler Illegals">Arizona Chandler Illegals</option>
+                                                                <option value="Arizona Yuma">Arizona Yuma</option>
+                                                                <option value="Arizona Bumble Bee">Arizona Bumble Bee</option>
+                                                                <option value="Arizona Drake">Arizona Drake</option>
+                                                                <option value="Arizona Mirage Illegals">Arizona Mirage Illegals</option>
+                                                            </select>
+                                                        </div>
+                                                        
+                                                        <div class="form-group">
+                                                            <label for="forumAccount">Ссылка на форумный аккаунт:</label>
+                                                            <input type="text" class="form-control" id="forumAccount" name="forumAccount" placeholder="Введите ссылку на форумный аккаунт">
+                                                        </div>
+                                                        
+                                                        <div class="form-group">
+                                                            <label for="discordTag">Discord тэг:</label>
+                                                            <input type="text" class="form-control" id="discordTag" name="discordTag" placeholder="Введите Discord тэг">
+                                                        </div>
+                                                        
+                                                        <div class="form-group">
+                                                            <label for="vkLink">Ссылка на ВКонтакте:</label>
+                                                            <input type="text" class="form-control" id="vkLink" name="vkLink" placeholder="Введите ссылку на ВКонтакте">
+                                                        </div>
+                                                        
+                                                        <button type="submit" class="btn btn-primary btn-submit">Подтвердить</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } else { %>
+                <div class="empty-state">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>На данный момент форм для подтверждения нет</h3>
+                    <p>Когда появятся неподтвержденные аккаунты, они будут отображены здесь</p>
+                </div>
+            <% } %>
+        </section>
+    </main>
+
+    <!-- Overlay for modal forms -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme toggling
+            const body = document.querySelector('body');
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            
+            // Check for saved theme preference
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-theme');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+            
+            // Theme toggle functionality
+            themeToggle.addEventListener('click', function() {
+                body.classList.toggle('dark-theme');
+                
+                if (body.classList.contains('dark-theme')) {
+                    themeIcon.classList.replace('fa-sun', 'fa-moon');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.replace('fa-moon', 'fa-sun');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            // Sidebar toggle
+            const sidebar = document.getElementById('sidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const pinSidebar = document.getElementById('pinSidebar');
+            const unpinSidebar = document.getElementById('unpinSidebar');
+            
+            // Check for saved sidebar state
+            const sidebarState = localStorage.getItem('sidebarState');
+            if (sidebarState === 'collapsed') {
+                sidebar.classList.add('collapsed');
+            }
+            
+            sidebarToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('show');
+            });
+            
+            pinSidebar.addEventListener('click', function() {
+                sidebar.classList.remove('collapsed');
+                localStorage.setItem('sidebarState', 'expanded');
+            });
+            
+            unpinSidebar.addEventListener('click', function() {
+                sidebar.classList.add('collapsed');
+                localStorage.setItem('sidebarState', 'collapsed');
+            });
+            
+            // Notifications popup
+            const notificationsBtn = document.getElementById('notificationsBtn');
+            const notificationsPopup = document.getElementById('notificationsPopup');
+            const closeNotifications = document.getElementById('closeNotifications');
+            
+            notificationsBtn.addEventListener('click', function() {
+                notificationsPopup.classList.toggle('show');
+            });
+            
+            closeNotifications.addEventListener('click', function() {
+                notificationsPopup.classList.remove('show');
+            });
+            
+            // Click outside to close notifications
+            document.addEventListener('click', function(event) {
+                if (!notificationsBtn.contains(event.target) && !notificationsPopup.contains(event.target)) {
+                    notificationsPopup.classList.remove('show');
+                }
+            });
+            
+            // Confirmation form handling
+            const startConfirmationButtons = document.querySelectorAll('.start-confirmation');
+            const overlay = document.getElementById('overlay');
+            const formCloseBtns = document.querySelectorAll('.form-close-btn');
+            
+            startConfirmationButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetFormId = this.getAttribute('data-target');
+                    const form = document.querySelector(targetFormId);
+                    
+                    form.classList.add('active');
+                    overlay.classList.add('active');
+                });
+            });
+            
+            formCloseBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const form = this.closest('.confirmation-form');
+                    form.classList.remove('active');
+                    overlay.classList.remove('active');
+                });
+            });
+            
+            overlay.addEventListener('click', function() {
+                const activeForms = document.querySelectorAll('.confirmation-form.active');
+                activeForms.forEach(form => {
+                    form.classList.remove('active');
+                });
+                overlay.classList.remove('active');
+            });
+            
+            // Responsive behavior for small screens
+            if (window.innerWidth < 768) {
+                sidebar.classList.add('collapsed');
+            }
+            
+            window.addEventListener('resize', function() {
+                if (window.innerWidth < 768) {
+                    sidebar.classList.add('collapsed');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

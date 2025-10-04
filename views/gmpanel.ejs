@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keeper Admin Dashboard</title>
+    <link rel="shortcut icon" href="https://i.imgur.com/lhJUABf.png" type="image/svg"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.4/css/boxicons.min.css">
+    <link rel="stylesheet" href="/css/gmpanel.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar__logo">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="bx bx-menu"></i>
+            </button>
+            <a href="/" class="navbar__logo-link">
+                <img src="https://i.imgur.com/lhJUABf.png" alt="Keeper Logo" class="navbar__logo-image">
+                <span class="navbar__logo-text">Keeper Inc.</span>
+            </a>
+        </div>
+        <div class="navbar__actions">
+            <button class="navbar__action-btn" id="themeToggle">
+                <i class="bx bx-sun" id="themeIcon"></i>
+            </button>
+            <div class="navbar__notifications">
+                <button class="navbar__action-btn" id="notificationBtn">
+                    <i class="bx bx-bell"></i>
+                    <span class="notification-badge"></span>
+                </button>
+                <div class="notifications-popup" id="notificationsPopup">
+                    <div class="notifications-header">
+                        <h3>Уведомления</h3>
+                        <button class="close-btn" id="closeNotifications">
+                            <i class="bx bx-x"></i>
+                        </button>
+                    </div>
+                    <div class="notifications-content">
+                        <div class="notification-item">
+                            <i class="bx bx-info-circle"></i>
+                            <p>Добро пожаловать в обновленную панель модерации</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="navbar__profile">
+                <a href="/profile">
+                    <img src="<%= avatarUrl %>" alt="Профиль" class="navbar__profile-image">
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__content">
+            <div class="sidebar__menu">
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Главное</h3>
+                    <ul class="sidebar__nav">
+                        <li class="sidebar__nav-item">
+                            <a href="/main" class="sidebar__nav-link">
+                                <i class="bx bx-home-alt"></i>
+                                <span>Главная</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/profile" class="sidebar__nav-link">
+                                <i class="bx bx-user"></i>
+                                <span>Профиль</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Модерация</h3>
+                    <ul class="sidebar__nav">
+                        <li class="sidebar__nav-item">
+                            <a href="https://logs.keeper-nexus.com" class="sidebar__nav-link">
+                                <i class="bx bx-list-ul"></i>
+                                <span>Логи Discord</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/inactive-form" class="sidebar__nav-link">
+                                <i class="bx bx-time"></i>
+                                <span>Неактивы</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/gmpanel" class="sidebar__nav-link active">
+                                <i class="bx bx-shield-quarter"></i>
+                                <span>Панель Гл. Мод.</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/verified-moderators" class="sidebar__nav-link">
+                                <i class="bx bx-check-shield"></i>
+                                <span>Вериф. Аккаунты</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Система</h3>
+                    <ul class="sidebar__nav">
+                        <li class="sidebar__nav-item">
+                            <a href="/settings" class="sidebar__nav-link">
+                                <i class="bx bx-cog"></i>
+                                <span>Настройки</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar__footer">
+                <button class="sidebar__pin-btn" id="pinSidebar">
+                    <i class="bx bx-pin"></i>
+                    <span>Закрепить</span>
+                </button>
+                <button class="sidebar__unpin-btn" id="unpinSidebar">
+                    <i class="bx bx-unpin"></i>
+                    <span>Открепить</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="page-header">
+            <h1 class="page-title">Панель Главной Модерации</h1>
+            <p class="page-subtitle">Управление модерацией и аккаунтами</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <a href="/inactive-acc" class="dashboard-card">
+                <div class="dashboard-card__inner">
+                    <div class="dashboard-card__icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="dashboard-card__content">
+                        <h3 class="dashboard-card__title">Одобрение аккаунтов</h3>
+                        <p class="dashboard-card__description">Рассмотрение и подтверждение новых пользовательских аккаунтов</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="/inactive-requests" class="dashboard-card">
+                <div class="dashboard-card__inner">
+                    <div class="dashboard-card__icon highlight">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="dashboard-card__content">
+                        <h3 class="dashboard-card__title">Одобрение неактивов</h3>
+                        <p class="dashboard-card__description">Обработка запросов на временную неактивность пользователей</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="/verified-profiles" class="dashboard-card">
+                <div class="dashboard-card__inner">
+                    <div class="dashboard-card__icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="dashboard-card__content">
+                        <h3 class="dashboard-card__title">Работа с аккаунтами</h3>
+                        <p class="dashboard-card__description">Управление верифицированными аккаунтами и их статусами</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const body = document.body;
+        
+        // Check for saved theme
+        if (localStorage.getItem('theme') === 'dark-theme') {
+            body.classList.add('dark-theme');
+            themeIcon.classList.replace('bx-sun', 'bx-moon');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            
+            if (body.classList.contains('dark-theme')) {
+                themeIcon.classList.replace('bx-sun', 'bx-moon');
+                localStorage.setItem('theme', 'dark-theme');
+            } else {
+                themeIcon.classList.replace('bx-moon', 'bx-sun');
+                localStorage.setItem('theme', 'light-theme');
+            }
+        });
+        
+        // Sidebar Toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        const pinSidebar = document.getElementById('pinSidebar');
+        const unpinSidebar = document.getElementById('unpinSidebar');
+        
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('show');
+        });
+        
+        pinSidebar.addEventListener('click', () => {
+            sidebar.classList.remove('collapsed', 'hoverable');
+            localStorage.setItem('sidebarState', 'expanded');
+        });
+        
+        unpinSidebar.addEventListener('click', () => {
+            sidebar.classList.add('collapsed', 'hoverable');
+            localStorage.setItem('sidebarState', 'collapsed');
+        });
+        
+        // Check for saved sidebar state
+        if (localStorage.getItem('sidebarState') === 'collapsed') {
+            sidebar.classList.add('collapsed', 'hoverable');
+        }
+        
+        // Hover effect for collapsed sidebar
+        sidebar.addEventListener('mouseenter', () => {
+            if (sidebar.classList.contains('hoverable')) {
+                sidebar.classList.remove('collapsed');
+            }
+        });
+        
+        sidebar.addEventListener('mouseleave', () => {
+            if (sidebar.classList.contains('hoverable')) {
+                sidebar.classList.add('collapsed');
+            }
+        });
+        
+        // Notifications Popup
+        const notificationBtn = document.getElementById('notificationBtn');
+        const notificationsPopup = document.getElementById('notificationsPopup');
+        const closeNotifications = document.getElementById('closeNotifications');
+        
+        notificationBtn.addEventListener('click', () => {
+            notificationsPopup.classList.toggle('show');
+        });
+        
+        closeNotifications.addEventListener('click', () => {
+            notificationsPopup.classList.remove('show');
+        });
+        
+        // Close notifications when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!notificationsPopup.contains(event.target) && !notificationBtn.contains(event.target)) {
+                notificationsPopup.classList.remove('show');
+            }
+        });
+        
+        // Apply fade-in animation to dashboard cards
+        const dashboardCards = document.querySelectorAll('.dashboard-card');
+        dashboardCards.forEach((card, index) => {
+            setTimeout(() => {
+                card.classList.add('fade-in');
+            }, 100 * index);
+        });
+        
+        // Responsive behavior
+        function handleResponsive() {
+            if (window.innerWidth < 992) {
+                sidebar.classList.remove('show');
+                sidebar.classList.add('collapsed');
+            } else {
+                if (localStorage.getItem('sidebarState') !== 'collapsed') {
+                    sidebar.classList.remove('collapsed');
+                }
+            }
+        }
+        
+        window.addEventListener('resize', handleResponsive);
+        handleResponsive();
+    </script>
+</body>
+</html>

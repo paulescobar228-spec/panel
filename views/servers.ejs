@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://mdbcdn.b-cdn.net/wp-content/themes/mdbootstrap4/docs-app/css/dist/mdb5/standard/core.min.css">
+    <link rel="stylesheet" href="/css/servers.css">
+  <title>My Servers</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo_item">
+            <i class="bx bx-menu" id="sidebarOpen"></i>
+            <a href="/"><img src="https://i.imgur.com/lhJUABf.png" alt="Keeper Inc."></a>
+            <span class="navbar-title">Mod</span>
+        </div>
+
+        <div class="navbar_content">
+            <i class="bi bi-grid"></i>
+            <i class="bx bx-sun" id="darkLight"></i>
+            <i id="bellIcon" class="bx bx-bell"></i>
+            <div id="popup" style="display: none; position: absolute; top: 70px; right: -95px; transform: translateX(-50%); background-color: white; padding: 20px; border: 1px solid black; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); animation: fadeIn 0.3s ease-out;">
+                <p>Здесь будут новости</p>
+                <button id="closePopup" style="margin-top: 10px; background-color: #007bff; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">Закрыть</button>
+            </div>
+            <a href="/profile"><img src="<%= avatarUrl %>" alt="" class="profile" /></a>
+        </div>
+    </nav>
+
+  <!-- sidebar -->
+  <nav class="sidebar">
+    <div class="menu_content">
+      <ul class="menu_items">
+        <div class="menu_title menu_dahsboard"></div>
+        <li class="item">
+            <a href="/main" class="nav_link">
+              <span class="navlink_icon">
+                <i class="bx bx-home-alt"></i>
+              </span>
+              <span class="navlink">Главная</span>
+            </a>
+          </li>
+        <!-- end -->
+
+        <!-- duplicate this li tag if you want to add or remove  navlink with submenu -->
+        <!-- start -->
+        <li class="item">
+            <a href="/profile" class="nav_link">
+              <span class="navlink_icon">
+                <i class="bx bx-grid-alt"></i>
+              </span>
+              <span class="navlink">Профиль</span>
+            </a>
+          </li>
+        <!-- end -->
+      </ul>
+
+      <ul class="menu_items">
+        <div class="menu_title menu_editor"></div>
+        <!-- duplicate these li tag if you want to add or remove navlink only -->
+        <!-- Start -->
+        <li class="item">
+          <a href="/logs" class="nav_link">
+            <span class="navlink_icon">
+              <i class="bx bxs-magic-wand"></i>
+            </span>
+            <span class="navlink">Логи Discord</span>
+          </a>
+        </li>
+        <li class="item">
+          <a href="/inactive-form" class="nav_link">
+            <span class="navlink_icon">
+              <i class="bx bx-medal"></i>
+            </span>
+            <span class="navlink">Неактивы</span>
+          </a>
+        </li>
+        <!-- End -->
+
+        <li class="item">
+          <a href="/gmpanel" class="nav_link">
+            <span class="navlink_icon">
+              <i class="bx bx-loader-circle"></i>
+            </span>
+            <span class="navlink">Панель Гл. Мод.</span>
+          </a>
+        </li>
+        <li class="item">
+          <a href="/verified-moderators" class="nav_link">
+            <span class="navlink_icon">
+              <i class="bx bx-layer"></i>
+            </span>
+            <span class="navlink">Вериф. Аккаунты</span>
+          </a>
+        </li>
+      <ul class="menu_items">
+        <div class="menu_title menu_setting"></div>
+        <li class="item">
+            <a href="/settings" class="nav_link">
+              <span class="navlink_icon">
+                <i class="bx bx-cog"></i>
+              </span>
+              <span class="navlink">Настройки</span>
+            </a>
+          </li>
+      </ul>
+
+      <!-- Sidebar Open / Close -->
+      <div class="bottom_content">
+        <div class="bottom expand_sidebar">
+          <span> Закрепить</span>
+          <i class='bx bx-log-in' ></i>
+        </div>
+        <div class="bottom collapse_sidebar">
+          <span> Открепить</span>
+          <i class='bx bx-log-out'></i>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <h1>Здравствуй, <%= user.nickname %></h1>
+  <h2>Панель настройки серверов</h2>
+  <div class="servers-container">
+    <% if (servers.length > 0) { %>
+      <div class="servers-list">
+        <% servers.forEach(server => { %>
+          <div class="server-card">
+            <div class="server-avatar">
+              <img src="<%= server.icon ? `https://cdn.discordapp.com/icons/${server.id}/${server.icon}.png` : '/default-server-icon.png' %>" 
+                   alt="<%= server.name %> Avatar">
+            </div>
+            <h3><%= server.name %></h3>
+            <a href="/servers/<%= server.id %>/settings" class="server-link">Настроить</a>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <p>Вы не владеете админ правами ни на одном сервере где есть бот "Хранитель".</p>
+    <% } %>
+  </div>  
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const startConfirmationButtons = document.querySelectorAll(".start-confirmation");
+
+        startConfirmationButtons.forEach(button => {
+            button.addEventListener("click", function() {
+                const targetFormId = button.getAttribute("data-target");
+                const form = document.querySelector(targetFormId);
+
+                form.style.display = "block";
+                document.body.appendChild(createBackgroundOverlay()); // Добавляем размытый фон
+            });
+        });
+
+        // Закрываем форму при клике за ее пределами
+        document.addEventListener("mousedown", function(event) {
+            const forms = document.querySelectorAll(".confirmation-form");
+            let clickedInsideForm = false;
+
+            forms.forEach(form => {
+                if (form.contains(event.target)) {
+                    clickedInsideForm = true;
+                }
+            });
+
+            if (!clickedInsideForm) {
+                forms.forEach(form => {
+                    form.style.display = "none";
+                    const backgroundOverlay = document.querySelector(".blur-background");
+                    if (backgroundOverlay) {
+                        backgroundOverlay.parentNode.removeChild(backgroundOverlay); // Удаляем размытый фон
+                    }
+                });
+            }
+        });
+    });
+
+    // Функция для создания размытого фона
+    function createBackgroundOverlay() {
+        const backgroundOverlay = document.createElement("div");
+        backgroundOverlay.classList.add("blur-background");
+        return backgroundOverlay;
+    }
+
+        document.addEventListener("DOMContentLoaded", function() {
+    const sidebar = document.querySelector('.sidebar');
+    const sidebarToggle = document.querySelector('.sidebar-toggle');
+    const closeButton = document.querySelector('.close-btn');
+    
+    sidebarToggle.addEventListener('click', function() {
+        sidebar.classList.toggle('active');
+        if (sidebar.classList.contains('active')) {
+            sidebarToggle.style.display = 'none'; // Скрываем кнопку при активации сайдбара
+        }
+    });
+
+    closeButton.addEventListener('click', function() {
+        sidebar.classList.remove('active');
+        sidebarToggle.style.display = 'block'; // Показываем кнопку при закрытии сайдбара
+    });
+});
+
+const body = document.querySelector("body");
+const darkLight = document.querySelector("#darkLight");
+const sidebar = document.querySelector(".sidebar");
+const submenuItems = document.querySelectorAll(".submenu_item");
+const sidebarOpen = document.querySelector("#sidebarOpen");
+const sidebarClose = document.querySelector(".collapse_sidebar");
+const sidebarExpand = document.querySelector(".expand_sidebar");
+sidebarOpen.addEventListener("click", () => sidebar.classList.toggle("close"));
+
+sidebarClose.addEventListener("click", () => {
+  sidebar.classList.add("close", "hoverable");
+});
+sidebarExpand.addEventListener("click", () => {
+  sidebar.classList.remove("close", "hoverable");
+});
+
+sidebar.addEventListener("mouseenter", () => {
+  if (sidebar.classList.contains("hoverable")) {
+    sidebar.classList.remove("close");
+  }
+});
+sidebar.addEventListener("mouseleave", () => {
+  if (sidebar.classList.contains("hoverable")) {
+    sidebar.classList.add("close");
+  }
+});
+
+const savedTheme = localStorage.getItem("theme");
+
+// Применяем сохраненную тему, если она есть
+if (savedTheme === "dark") {
+  document.body.classList.add("dark");
+} else {
+  document.body.classList.remove("dark");
+}
+
+// Функция для изменения темы
+function toggleTheme() {
+  // Инвертируем класс темы
+  body.classList.toggle("dark");
+  // Обновляем иконку света/темноты
+  if (body.classList.contains("dark")) {
+    darkLight.classList.replace("bx-sun", "bx-moon");
+    // Сохраняем выбранную тему в локальное хранилище
+    localStorage.setItem("theme", "dark");
+  } else {
+    darkLight.classList.replace("bx-moon", "bx-sun");
+    // Сохраняем выбранную тему в локальное хранилище
+    localStorage.setItem("theme", "light");
+  }
+}
+
+// Добавляем слушатель события на кнопку
+darkLight.addEventListener("click", toggleTheme);
+
+submenuItems.forEach((item, index) => {
+  item.addEventListener("click", () => {
+    item.classList.toggle("show_submenu");
+    submenuItems.forEach((item2, index2) => {
+      if (index !== index2) {
+        item2.classList.remove("show_submenu");
+      }
+    });
+  });
+});
+
+if (window.innerWidth < 768) {
+  sidebar.classList.add("close");
+} else {
+  sidebar.classList.remove("close");
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    // Находим иконку и всплывающее окно по их id
+    const bellIcon = document.getElementById("bellIcon");
+    const popup = document.getElementById("popup");
+    
+    // При клике на иконку колокольчика
+    bellIcon.addEventListener("click", function() {
+        // Показываем всплывающее окно
+        popup.style.display = "block";
+    });
+
+    // При клике на кнопку "Закрыть"
+    document.getElementById("closePopup").addEventListener("click", function() {
+        // Скрываем всплывающее окно
+        popup.style.display = "none";
+    });
+});
+    </script>
+</body>
+</html>

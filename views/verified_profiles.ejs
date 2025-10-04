@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://mdbcdn.b-cdn.net/wp-content/themes/mdbootstrap4/docs-app/css/dist/mdb5/standard/core.min.css">
+    <link rel='stylesheet' id='roboto-subset.css-css' href='https://mdbcdn.b-cdn.net/wp-content/themes/mdbootstrap4/docs-app/css/mdb5/fonts/roboto-subset.css?ver=3.9.0-update.5' type='text/css' media='all' />
+    <link rel="stylesheet" href="/css/verefied_p.css">
+    <style>
+        /* Стили для исправления проблемы с меню действий */
+        .user-card__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .user-card__avatar-name {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+        }
+        
+        .user-card__name {
+            margin-left: 10px;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown__menu {
+            position: absolute;
+            right: 0;
+            z-index: 1000;
+        }
+    </style>
+    <title>Панель модерации</title>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <nav class="navbar">
+        <div class="navbar__logo">
+            <i class="bx bx-menu sidebar-toggle" id="sidebarToggle"></i>
+            <a href="/" class="navbar__logo-link">
+                <img src="https://i.imgur.com/lhJUABf.png" alt="Logo" class="navbar__logo-image">
+                <span class="navbar__logo-text">Keeper Inc.</span>
+            </a>
+        </div>
+    
+        <div class="navbar__actions">
+            <button class="navbar__action-btn" id="themeToggle">
+                <i class='bx bx-sun' id="themeIcon"></i>
+            </button>
+            
+            <!-- Notifications Button -->
+            <div class="navbar__notifications">
+                <button class="navbar__action-btn" id="notificationToggle">
+                    <i class='bx bx-bell'></i>
+                    <span class="notification-badge"></span>
+                </button>
+                
+                <!-- Notifications Popup -->
+                <div class="notifications-popup" id="notificationsPopup">
+                    <div class="notifications-header">
+                        <h3>Уведомления</h3>
+                        <button class="close-btn" id="closeNotifications">
+                            <i class="bx bx-x"></i>
+                        </button>
+                    </div>
+                    <div class="notifications-content">
+                        <div class="notification-item">
+                            <i class="bx bx-info-circle"></i>
+                            <p>Добро пожаловать в обновленную панель модерации</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- User Profile -->
+            <div class="navbar__profile">
+                <a href="/profile">
+                    <img src="<%= avatarUrl %>" alt="Profile" class="navbar__profile-image">
+                </a>
+            </div>
+        </div>
+    </nav>
+      
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__content">
+            <div class="sidebar__menu">
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Основное</h3>
+                    <ul class="sidebar__nav">
+                        <li class="sidebar__nav-item">
+                            <a href="/main" class="sidebar__nav-link">
+                                <i class="bx bx-home-alt"></i>
+                                <span>Главная</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/profile" class="sidebar__nav-link">
+                                <i class="bx bx-user"></i>
+                                <span>Профиль</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Управление</h3>
+                    <ul class="sidebar__nav">
+                        <li class="sidebar__nav-item">
+                            <a href="https://logs.keeper-nexus.com" class="sidebar__nav-link">
+                                <i class="bx bx-list-ul"></i>
+                                <span>Логи Discord</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/inactive-form" class="sidebar__nav-link">
+                                <i class="bx bx-user-x"></i>
+                                <span>Неактивы</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/gmpanel" class="sidebar__nav-link">
+                                <i class="bx bx-shield"></i>
+                                <span>Панель Гл. Мод.</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/verified-moderators" class="sidebar__nav-link active">
+                                <i class="bx bx-check-shield"></i>
+                                <span>Вериф. Аккаунты</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Система</h3>
+                    <ul class="sidebar__nav">
+                        <li class="sidebar__nav-item">
+                            <a href="/settings" class="sidebar__nav-link">
+                                <i class="bx bx-cog"></i>
+                                <span>Настройки</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar__footer">
+                <button class="sidebar__pin-btn" id="pinSidebar">
+                    <i class='bx bx-pin'></i>
+                    <span>Закрепить</span>
+                </button>
+                <button class="sidebar__unpin-btn" id="unpinSidebar">
+                    <i class='bx bx-unpin'></i>
+                    <span>Открепить</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Панель управления</h1>
+            <p class="page-subtitle">Управление верифицированными аккаунтами модераторов</p>
+        </div>
+
+        <!-- Users Grid -->
+        <div class="users-grid">
+            <% profiles.forEach(user => { %>
+                <div class="user-card">
+                    <div class="user-card__header">
+                        <div class="user-card__avatar-name">
+                            <img src="<%= user.avatarUrl %>" alt="<%= user.nickname %>" class="user-card__avatar">
+                            <h3 class="user-card__name"><%= user.nickname %></h3>
+                        </div>
+                        <!-- Кнопка с тремя точками перемещена наверх -->
+                        <div class="user-card__actions">
+                            <div class="dropdown">
+                                <button class="dropdown__toggle">
+                                    <i class="bx bx-dots-vertical-rounded"></i>
+                                </button>
+                                <div class="dropdown__menu">
+                                    <button class="dropdown__item edit-data" data-user-id="<%= user._id %>">
+                                        <i class="bx bx-edit"></i>
+                                        <span>Сменить основные данные</span>
+                                    </button>
+                                    <button class="dropdown__item disable-account" data-user-id="<%= user._id %>">
+                                        <i class="bx bx-power-off"></i>
+                                        <span>Отключить аккаунт</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="user-card__content">
+                        <div class="user-card__info">
+                            <div class="user-card__info-item">
+                                <i class="bx bx-server"></i>
+                                <span><%= user.server || 'Не указан' %></span>
+                            </div>
+                            <div class="user-card__info-item">
+                                <i class="bx bxl-discord"></i>
+                                <span><%= user.discordTag || 'Не указан' %></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </main>
+
+    <!-- Edit User Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal__overlay"></div>
+        <div class="modal__container">
+            <div class="modal__header">
+                <h3 class="modal__title">Сменить данные</h3>
+                <button class="modal__close">
+                    <i class="bx bx-x"></i>
+                </button>
+            </div>
+            <div class="modal__body">
+                <form id="editForm" class="form">
+                    <input type="hidden" id="userId" name="userId">
+                    
+                    <div class="form__group">
+                        <label for="nickname" class="form__label">Никнейм:</label>
+                        <input type="text" id="nickname" name="nickname" class="form__control" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="server" class="form__label">Сервер:</label>
+                        <input type="text" id="server" name="server" class="form__control" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="forumAccount" class="form__label">Форумный аккаунт:</label>
+                        <input type="text" id="forumAccount" name="forumAccount" class="form__control">
+                    </div>
+
+                    <div class="form__group">
+                        <label for="discordTag" class="form__label">Discord Tag:</label>
+                        <input type="text" id="discordTag" name="discordTag" class="form__control">
+                    </div>
+
+                    <div class="form__group">
+                        <label for="vkLink" class="form__label">VK Link:</label>
+                        <input type="text" id="vkLink" name="vkLink" class="form__control">
+                    </div>
+
+                    <div class="form__group form__group--checkbox">
+                        <input type="checkbox" id="verifiedLog" name="verifiedLog" class="form__checkbox">
+                        <label for="verifiedLog" class="form__checkbox-label">Доступ к логам</label>
+                    </div>
+
+                    <div class="form__group form__group--checkbox">
+                        <input type="checkbox" id="verifiedGM" name="verifiedGM" class="form__checkbox">
+                        <label for="verifiedGM" class="form__checkbox-label">Доступ к панели главной модерации</label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn--primary btn--block">Сохранить изменения</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Disable Account Modal -->
+    <div id="disableModal" class="modal">
+        <div class="modal__overlay"></div>
+        <div class="modal__container modal__container--small">
+            <div class="modal__header">
+                <h3 class="modal__title">Отключить аккаунт</h3>
+                <button class="modal__close">
+                    <i class="bx bx-x"></i>
+                </button>
+            </div>
+            <div class="modal__body">
+                <p class="modal__message">Вы уверены, что хотите отключить этот аккаунт?</p>
+                <div class="modal__actions">
+                    <button id="confirmDisable" class="btn btn--danger">Отключить</button>
+                    <button class="btn btn--secondary modal-close">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification" style="display: none;">
+        <div class="notification__icon">
+            <i class="bx bx-check-circle"></i>
+        </div>
+        <div class="notification__content">
+            <div class="notification__title">Успешно</div>
+            <div class="notification__message">Изменения сохранены</div>
+        </div>
+        <div class="notification__progress">
+            <div class="notification__progress-bar"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== Theme Management =====
+        const body = document.querySelector("body");
+        const themeToggle = document.querySelector("#themeToggle");
+        const themeIcon = document.querySelector("#themeIcon");
+        
+        // Apply saved theme
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "dark") {
+            body.classList.add("dark-theme");
+            themeIcon.classList.replace("bx-sun", "bx-moon");
+        }
+        
+        // Theme toggle functionality
+        themeToggle.addEventListener("click", () => {
+            body.classList.toggle("dark-theme");
+            
+            if (body.classList.contains("dark-theme")) {
+                themeIcon.classList.replace("bx-sun", "bx-moon");
+                localStorage.setItem("theme", "dark");
+            } else {
+                themeIcon.classList.replace("bx-moon", "bx-sun");
+                localStorage.setItem("theme", "light");
+            }
+        });
+        
+        // ===== Sidebar Management =====
+        const sidebar = document.querySelector("#sidebar");
+        const sidebarToggle = document.querySelector("#sidebarToggle");
+        const pinSidebar = document.querySelector("#pinSidebar");
+        const unpinSidebar = document.querySelector("#unpinSidebar");
+        
+        // Check for saved sidebar state
+        const sidebarState = localStorage.getItem("sidebarState");
+        if (sidebarState === "collapsed") {
+            sidebar.classList.add("collapsed");
+        }
+        
+        // Toggle sidebar on mobile
+        sidebarToggle.addEventListener("click", () => {
+            sidebar.classList.toggle("show");
+        });
+        
+        // Pin/unpin sidebar
+        pinSidebar.addEventListener("click", () => {
+            sidebar.classList.remove("collapsed");
+            localStorage.setItem("sidebarState", "expanded");
+        });
+        
+        unpinSidebar.addEventListener("click", () => {
+            sidebar.classList.add("collapsed");
+            localStorage.setItem("sidebarState", "collapsed");
+        });
+        
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener("click", (e) => {
+            if (window.innerWidth < 992 && 
+                !sidebar.contains(e.target) && 
+                !sidebarToggle.contains(e.target) && 
+                sidebar.classList.contains("show")) {
+                sidebar.classList.remove("show");
+            }
+        });
+        
+        // Adjust sidebar based on window size
+        window.addEventListener("resize", () => {
+            if (window.innerWidth < 992) {
+                sidebar.classList.remove("show");
+            }
+        });
+        
+        // ===== Notifications Popup =====
+        const notificationToggle = document.querySelector("#notificationToggle");
+        const notificationsPopup = document.querySelector("#notificationsPopup");
+        const closeNotifications = document.querySelector("#closeNotifications");
+        
+        notificationToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            notificationsPopup.classList.toggle("show");
+        });
+        
+        closeNotifications.addEventListener("click", () => {
+            notificationsPopup.classList.remove("show");
+        });
+        
+        document.addEventListener("click", (e) => {
+            if (!notificationsPopup.contains(e.target) && 
+                !notificationToggle.contains(e.target)) {
+                notificationsPopup.classList.remove("show");
+            }
+        });
+        
+        // ===== Dropdowns =====
+        const dropdowns = document.querySelectorAll(".dropdown__toggle");
+        
+        dropdowns.forEach(dropdown => {
+            dropdown.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const parent = dropdown.closest(".dropdown");
+                parent.classList.toggle("active");
+                
+                // Close other dropdowns
+                document.querySelectorAll(".dropdown.active").forEach(activeDropdown => {
+                    if (activeDropdown !== parent) {
+                        activeDropdown.classList.remove("active");
+                    }
+                });
+            });
+        });
+        
+        document.addEventListener("click", () => {
+            document.querySelectorAll(".dropdown.active").forEach(dropdown => {
+                dropdown.classList.remove("active");
+            });
+        });
+        
+        // ===== Modal Management =====
+        const editModal = document.getElementById("editModal");
+        const disableModal = document.getElementById("disableModal");
+        const editButtons = document.querySelectorAll(".edit-data");
+        const disableButtons = document.querySelectorAll(".disable-account");
+        const modalCloseButtons = document.querySelectorAll(".modal__close, .modal-close");
+        
+        // Function to open a modal
+        function openModal(modal) {
+            modal.classList.add("show");
+            document.body.classList.add("modal-open");
+        }
+        
+        // Function to close a modal
+        function closeModal(modal) {
+            modal.classList.remove("show");
+            document.body.classList.remove("modal-open");
+        }
+        
+        // Edit user functionality
+        editButtons.forEach(button => {
+            button.addEventListener("click", async () => {
+                const userId = button.getAttribute("data-user-id");
+                
+                try {
+                    const response = await fetch(`/get-user/${userId}`);
+                    if (!response.ok) throw new Error('Failed to fetch user data');
+                    
+                    const userData = await response.json();
+                    
+                    // Populate the form with user data
+                    document.getElementById("userId").value = userData._id;
+                    document.getElementById("nickname").value = userData.nickname || '';
+                    document.getElementById("server").value = userData.server || '';
+                    document.getElementById("forumAccount").value = userData.forumAccount || '';
+                    document.getElementById("discordTag").value = userData.discordTag || '';
+                    document.getElementById("vkLink").value = userData.vkLink || '';
+                    document.getElementById("verifiedLog").checked = userData.verifiedLog || false;
+                    document.getElementById("verifiedGM").checked = userData.verifiedGM || false;
+                    
+                    openModal(editModal);
+                } catch (error) {
+                    showNotification("Ошибка загрузки данных", "error");
+                    console.error(error);
+                }
+            });
+        });
+        
+        // Disable account functionality
+        let userIdToDisable = null;
+        
+        disableButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                userIdToDisable = button.getAttribute("data-user-id");
+                openModal(disableModal);
+            });
+        });
+        
+        // Confirm disable account
+        document.getElementById("confirmDisable").addEventListener("click", async () => {
+            if (!userIdToDisable) return;
+            
+            try {
+                const response = await fetch(`/disable-account/${userIdToDisable}`, { 
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (!response.ok) throw new Error('Failed to disable account');
+                
+                showNotification("Аккаунт успешно отключен", "success");
+                closeModal(disableModal);
+                
+                // Reload page after a small delay
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+            } catch (error) {
+                showNotification("Ошибка отключения аккаунта", "error");
+                console.error(error);
+            }
+        });
+        
+        // Close modal buttons
+        modalCloseButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                const modal = button.closest(".modal");
+                closeModal(modal);
+            });
+        });
+        
+        // Close modal when clicking on overlay
+        document.querySelectorAll(".modal__overlay").forEach(overlay => {
+            overlay.addEventListener("click", () => {
+                const modal = overlay.closest(".modal");
+                closeModal(modal);
+            });
+        });
+        
+        // ===== Form Submission =====
+        document.getElementById("editForm").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            
+            const form = event.target;
+            const userId = document.getElementById("userId").value;
+            
+            try {
+                const formData = {
+                    nickname: document.getElementById("nickname").value,
+                    server: document.getElementById("server").value,
+                    forumAccount: document.getElementById("forumAccount").value,
+                    discordTag: document.getElementById("discordTag").value,
+                    vkLink: document.getElementById("vkLink").value,
+                    verifiedLog: document.getElementById("verifiedLog").checked,
+                    verifiedGM: document.getElementById("verifiedGM").checked
+                };
+                
+                const response = await fetch(`/update-main-data/${userId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (!response.ok) throw new Error('Failed to update user data');
+                
+                showNotification("Данные успешно обновлены", "success");
+                closeModal(editModal);
+                
+                // Reload page after a small delay
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+            } catch (error) {
+                showNotification("Ошибка обновления данных", "error");
+                console.error(error);
+            }
+        });
+        
+        // ===== Notification System =====
+        function showNotification(message, type = "success") {
+            const notification = document.getElementById("notification");
+            const notificationIcon = notification.querySelector(".notification__icon i");
+            const notificationTitle = notification.querySelector(".notification__title");
+            const notificationMessage = notification.querySelector(".notification__message");
+            const progressBar = notification.querySelector(".notification__progress-bar");
+            
+            // Set icon and title based on type
+            if (type === "success") {
+                notificationIcon.className = "bx bx-check-circle";
+                notificationTitle.textContent = "Успешно";
+                notification.className = "notification notification--success";
+            } else if (type === "error") {
+                notificationIcon.className = "bx bx-error-circle";
+                notificationTitle.textContent = "Ошибка";
+                notification.className = "notification notification--error";
+            } else if (type === "warning") {
+                notificationIcon.className = "bx bx-error";
+                notificationTitle.textContent = "Предупреждение";
+                notification.className = "notification notification--warning";
+            } else if (type === "info") {
+                notificationIcon.className = "bx bx-info-circle";
+                notificationTitle.textContent = "Информация";
+                notification.className = "notification notification--info";
+            }
+            
+            notificationMessage.textContent = message;
+            
+            // Reset and start progress bar animation
+            progressBar.style.transition = "none";
+            progressBar.style.width = "0";
+            
+            // Show notification
+            notification.style.display = "flex";
+            
+            // Force reflow to restart animation
+            notification.offsetHeight;
+            
+            progressBar.style.transition = "width 5s linear";
+            progressBar.style.width = "100%";
+            
+            // Hide notification after 5 seconds
+            const timeout = setTimeout(() => {
+                notification.style.opacity = "0";
+                setTimeout(() => {
+                    notification.style.display = "none";
+                    notification.style.opacity = "1";
+                }, 300);
+            }, 5000);
+            
+            // Stop timeout when hovering over notification
+            notification.addEventListener("mouseenter", () => {
+                clearTimeout(timeout);
+                progressBar.style.animationPlayState = "paused";
+            });
+            
+            notification.addEventListener("mouseleave", () => {
+                const remainingTime = 5000 * (1 - (parseFloat(progressBar.style.width) / 100));
+                progressBar.style.transition = `width ${remainingTime / 1000}s linear`;
+                progressBar.style.width = "100%";
+                
+                const newTimeout = setTimeout(() => {
+                    notification.style.opacity = "0";
+                    setTimeout(() => {
+                        notification.style.display = "none";
+                        notification.style.opacity = "1";
+                    }, 300);
+                }, remainingTime);
+                
+                notification.addEventListener("mouseenter", () => {
+                    clearTimeout(newTimeout);
+                }, { once: true });
+            });
+        }
+    </script>
+</body>
+</html>

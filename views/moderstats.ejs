@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статистика модераторов | Keeper Inc.</title>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/moderstats.css">
+</head>
+<body class="dark-theme">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar__logo">
+            <button id="sidebarToggle" class="navbar__menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="/" class="navbar__logo-link">
+               <img src="https://i.imgur.com/lhJUABf.png" alt="Keeper Inc. Logo" class="navbar__logo-image">
+                <span class="navbar__logo-text">Keeper Inc.</span>
+            </a>
+        </div>
+        
+        <div class="navbar__actions">
+            <button class="navbar__action-btn" id="themeToggle">
+                <i class="fas fa-sun" id="themeIcon"></i>
+            </button>
+            
+            <div class="navbar__notifications">
+                <button class="navbar__action-btn" id="notificationsBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge"></span>
+                </button>
+            </div>
+            <div class="navbar__profile">
+                <a href="/profile">
+                    <img src="<%= avatarUrl %>" alt="Profile" class="navbar__profile-image">
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__content">
+            <ul class="sidebar__menu">
+                <li class="sidebar__section">
+                    <h3 class="sidebar__section-title">Главное</h3>
+                    <ul>
+                        <li class="sidebar__nav-item">
+                            <a href="/main" class="sidebar__nav-link <%= locals.activeLink === 'main' ? 'active' : '' %>">
+                                <i class="fas fa-home"></i>
+                                <span>Главная</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/profile" class="sidebar__nav-link <%= locals.activeLink === 'profile' ? 'active' : '' %>">
+                                <i class="fas fa-user"></i>
+                                <span>Профиль</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                
+                <li class="sidebar__section">
+                    <h3 class="sidebar__section-title">Инструменты</h3>
+                    <ul>
+                        <li class="sidebar__nav-item">
+                            <a href="https://logs.keeper-nexus.com" class="sidebar__nav-link">
+                                <i class="fas fa-list-alt"></i>
+                                <span>Логи Discord</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/inactive-form" class="sidebar__nav-link <%= locals.activeLink === 'inactive' ? 'active' : '' %>">
+                                <i class="fas fa-user-clock"></i>
+                                <span>Неактивы</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/gmpanel" class="sidebar__nav-link <%= locals.activeLink === 'gmpanel' ? 'active' : '' %>">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Панель Гл. Мод.</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/verified-moderators" class="sidebar__nav-link <%= locals.activeLink === 'verified' ? 'active' : '' %>">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Вериф. Аккаунты</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                
+                <li class="sidebar__section">
+                    <h3 class="sidebar__section-title">Настройки</h3>
+                    <ul>
+                        <li class="sidebar__nav-item">
+                            <a href="/settings" class="sidebar__nav-link <%= locals.activeLink === 'settings' ? 'active' : '' %>">
+                                <i class="fas fa-cog"></i>
+                                <span>Настройки</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <div class="sidebar__footer">
+                <button class="sidebar__pin-btn" id="pinSidebar">
+                    <i class="fas fa-thumbtack"></i>
+                    <span>Закрепить</span>
+                </button>
+                <button class="sidebar__unpin-btn" id="unpinSidebar">
+                    <i class="fas fa-thumbtack fa-rotate-90"></i>
+                    <span>Открепить</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+    
+    <div class="main-content">
+        <div class="stats-header">
+            <div class="stats-title-wrapper">
+                <h1 class="page-title">Статистика модераторов</h1>
+                <p class="stats-subtitle">Полная аналитика действий модераторов</p>
+            </div>
+            
+            <div class="stats-actions">
+                <% if (canReset) { %>  
+                <button id="weeklyCountBtn" class="btn btn-primary weekly-count-btn">
+                    <i class="fas fa-calculator"></i> Начать подсчет
+                </button> 
+            
+<button onclick="openConfigModal(<%= moderConfig.weeklyNorm %>, <%= moderConfig.coins %>, <%= moderConfig.warns %>)" class="btn btn-outline-primary">
+  Редактировать конфиг
+</button>
+             <% } %>
+                <div class="search-wrapper">
+                    <input type="text" id="moderator-search" class="search-input" placeholder="Поиск модератора...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div class="stats-filters">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="active">Активные</button>
+                    <button class="filter-btn" data-filter="inactive">Неактивные</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats-summary">
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="summary-content">
+                    <h3 class="summary-value" id="total-moderators"><%= moderatorsData.length %></h3>
+                    <p class="summary-label">Всего модераторов</p>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="summary-content">
+                    <h3 class="summary-value" id="active-moderators">
+                        <%= moderatorsData.filter(data => !data.muser.isInactive).length %>
+                    </h3>
+                    <p class="summary-label">Активных модераторов</p>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon inactive">
+                    <i class="fas fa-user-clock"></i>
+                </div>
+                <div class="summary-content">
+                    <h3 class="summary-value" id="inactive-moderators">
+                        <%= moderatorsData.filter(data => data.muser.isInactive).length %>
+                    </h3>
+                    <p class="summary-label">Неактивных модераторов</p>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="summary-content">
+                    <h3 class="summary-value" id="total-actions">
+                        <%= moderatorsData.reduce((sum, data) => sum + data.totalActions, 0) %>
+                    </h3>
+                    <p class="summary-label">Всего действий</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats-container">
+            <div class="table-wrapper">
+                <table class="stats-table" id="moderator-stats-table">
+                    <thead>
+                        <tr>
+                            <th data-sort="nickname" class="th-moderator">Модератор <i class="fas fa-sort"></i></th>
+                            <th data-sort="post" class="th-post">Должность <i class="fas fa-sort"></i></th>
+                            <th data-sort="level" class="th-level">Уровень <i class="fas fa-sort"></i></th>
+                            <th data-sort="status" class="th-status">Статус <i class="fas fa-sort"></i></th>
+                            <th data-sort="messages" class="th-numeric">Сообщения <i class="fas fa-sort"></i></th>
+                            <th data-sort="addroles" class="th-numeric">Выдано ролей <i class="fas fa-sort"></i></th>
+                            <th data-sort="removeroles" class="th-numeric">Снято ролей <i class="fas fa-sort"></i></th>
+                            <th data-sort="acceptroles" class="th-numeric">Одобрено ролей <i class="fas fa-sort"></i></th>
+                            <th data-sort="decineroles" class="th-numeric">Отказано ролей <i class="fas fa-sort"></i></th>
+                            <th data-sort="forms" class="th-numeric">Формы <i class="fas fa-sort"></i></th>
+                            <th data-sort="pm" class="th-numeric">Уведомления <i class="fas fa-sort"></i></th>
+                            <th data-sort="bans" class="th-numeric">Баны <i class="fas fa-sort"></i></th>
+                            <th data-sort="mutes" class="th-numeric">Муты <i class="fas fa-sort"></i></th>
+                            <th data-sort="kicks" class="th-numeric">Кики <i class="fas fa-sort"></i></th>
+                            <th data-sort="reports" class="th-numeric">Репорты <i class="fas fa-sort"></i></th>
+                            <th data-sort="total" class="th-numeric">Всего <i class="fas fa-sort"></i></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% moderatorsData.forEach(data => { %>
+                            <tr class="<%= data.muser.isInactive ? 'inactive-row' : 'active-row' %>" data-status="<%= data.muser.isInactive ? 'inactive' : 'active' %>">
+                                <td class="moderator-info">
+                                    <div class="moderator-wrapper">
+                                        <div class="avatar-container">
+                                            <img src="<%= data.avatarUrlAll || '/static/images/default-avatar.png' %>" 
+                                                 alt="Avatar" 
+                                                 class="avatar <%= data.muser.isInactive ? 'avatar-inactive' : '' %>">
+                                            <% if (data.muser.isInactive) { %>
+                                                <div class="inactive-overlay" 
+                                                     title="Неактив до: <%= data.muser.inactiveEndDate %> 
+                                                             Осталось дней: <%= data.muser.remainingInactiveDays %>">
+                                                    <i class="fas fa-pause-circle"></i>
+                                                </div>
+                                            <% } %>
+                                        </div>
+                                        <div class="moderator-details">
+                                            <a href="/profile/<%= data.muser.serverNickname %>" class="moderator-name">
+                                                <%= data.muser.serverNickname %>
+                                            </a>
+                                            <span class="moderator-level">Уровень <%= data.muser.moderLvl %></span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="post-cell"><%= data.muser.post %></td>
+                                <td class="level-cell">
+                                    <div class="level-badge level-<%= data.muser.moderLvl %>"><%= data.muser.moderLvl %></div>
+                                </td>
+                                <td class="status-cell">
+                                    <span class="status-badge <%= data.muser.isInactive ? 'status-inactive' : 'status-active' %>">
+                                        <%= data.muser.isInactive ? 'Неактив' : 'Активен' %>
+                                    </span>
+                                </td>
+                                <td class="stat-cell text-center"><%= data.moderstat.sendedMessages || 0 %></td>
+                                <td class="stat-cell text-center"><%= data.moderstat.interface_addroles || 0 %></td>
+                                <td class="stat-cell text-center"><%= data.moderstat.interface_removeroles || 0 %></td>
+                                <td class="stat-cell text-center"><%= data.moderstat.acceptRoles || 0 %></td>
+                                <td class="stat-cell text-center"><%= data.moderstat.declineRoles || 0 %></td>
+                                <td class="stat-cell text-center"><%= data.moderstat.sendedForms || 0 %></td>
+                                <td class="stat-cell text-center"><%= data.moderstat.PM || 0 %></td>
+                                <td class="stat-cell text-center"><%= data.moderstat.Ban || 0 %></td>
+                                <td class="stat-cell text-center"><%= data.moderstat.Mute || 0 %></td>
+                                <td class="stat-cell text-center"><%= data.moderstat.Kick || 0 %></td>
+                                <td class="stat-cell text-center"><%= data.moderstat.Reports || 0 %></td>
+                                <td class="stat-cell total-cell text-center"><%= data.totalActions %></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+            
+            <div class="stats-footer">
+                <div class="stats-pagination">
+                    <button class="pagination-btn" id="prev-page" disabled>
+                        <i class="fas fa-chevron-left"></i> Назад
+                    </button>
+                    <div class="pagination-info">
+                        Страница <span id="current-page">1</span> из <span id="total-pages">1</span>
+                    </div>
+                    <button class="pagination-btn" id="next-page" disabled>
+                        Вперед <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+	<!-- Модалка -->
+<div id="configModal" class="modal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5);">
+  <div style="background:white; margin:10% auto; padding:20px; width:350px; border-radius:10px;">
+    <h4>Редактировать конфиг</h4>
+    <form id="configForm">
+      <div class="mb-2">
+        <label>Норма сообщений в неделю</label>
+        <input type="number" name="weeklyNorm" id="weeklyNorm" class="form-control">
+      </div>
+      <div class="mb-2">
+        <label>Коины за выполнение</label>
+        <input type="number" name="coins" id="coins" class="form-control">
+      </div>
+      <div class="mb-2">
+        <label>Выдаваемые предупреждения</label>
+        <input type="number" name="warns" id="warns" class="form-control">
+      </div>
+      <div class="mt-3 d-flex justify-content-between">
+        <button type="button" class="btn btn-secondary" onclick="closeConfigModal()">Отмена</button>
+        <button type="submit" class="btn btn-primary">Подтвердить</button>
+      </div>
+    </form>
+  </div>
+</div>
+    <!-- Weekly Stats Modal -->
+    <div class="modal fade" id="weeklyStatsModal" tabindex="-1" aria-labelledby="weeklyStatsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="weeklyStatsModalLabel">Недельный подсчет активности модераторов</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="weekly-stats-loader">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Загрузка...</span>
+                        </div>
+                        <p>Вычисление результатов...</p>
+                    </div>
+                    
+                    <div class="weekly-stats-content" style="display: none;">
+                        <div class="weekly-config-info mb-4">
+                            <h6>Текущие настройки норм:</h6>
+                            <ul class="weekly-config-list">
+                                <li><strong>Недельная норма:</strong> <span id="weeklyNorm">7</span> действий</li>
+                                <li><strong>Награда за выполнение нормы:</strong> <span id="weeklyBonusReward">0</span> бонуса, <span id="weeklyCoinsReward">10</span> монет</li>
+                                <li><strong>Награда за превышение нормы:</strong> +<span id="excessBonusReward">1</span> бонусов за каждое <span id="excessBonusPerActions">1</span> действие</li>
+                                <li><strong>Дополнительные монеты:</strong> +<span id="excessCoinsReward">1</span> монета за каждое <span id="excessCoinsPerActions">1</span> действие</li>
+                            </ul>
+                        </div>
+                        
+                        <h6 class="mb-3">Результаты недельной активности:</h6>
+                        <div class="table-responsive">
+                            <table class="table table-striped weekly-results-table">
+                                <thead>
+                                    <tr>
+                                        <th>Модератор</th>
+                                        <th>Действий</th>
+                                        <th>Норма</th>
+                                        <th>Награда</th>
+                                        <th>Действие</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="weeklyResultsBody">
+                                    <!-- Данные будут добавлены динамически -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" id="confirmWeeklyStats" disabled>Подтвердить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal fade" id="confirmationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Подсчет завершен успешно</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Результаты успешно отправлены в ВК. Обнулить статистику?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" id="resetStats">Обнулить статистику</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS for sorting and theme toggle -->
+    <script>
+                // Weekly stats calculation functionality
+                document.addEventListener('DOMContentLoaded', function() {
+            // Weekly stats modal elements
+            const weeklyCountBtn = document.getElementById('weeklyCountBtn');
+            const weeklyStatsModal = document.getElementById('weeklyStatsModal');
+            const weeklyStatsLoader = document.querySelector('.weekly-stats-loader');
+            const weeklyStatsContent = document.querySelector('.weekly-stats-content');
+            const weeklyResultsBody = document.getElementById('weeklyResultsBody');
+            const confirmWeeklyStatsBtn = document.getElementById('confirmWeeklyStats');
+            const confirmationModal = document.getElementById('confirmationModal');
+            const resetStatsBtn = document.getElementById('resetStats');
+            
+            // Bootstrap modal instances
+            const weeklyModal = new bootstrap.Modal(weeklyStatsModal);
+            const confirmModal = new bootstrap.Modal(confirmationModal);
+            
+            // Configure weekly settings display
+            initializeWeeklyNormConfig();
+            
+            // Weekly count button click handler
+            weeklyCountBtn.addEventListener('click', function() {
+                weeklyModal.show();
+                weeklyStatsLoader.style.display = 'flex';
+                weeklyStatsContent.style.display = 'none';
+                confirmWeeklyStatsBtn.disabled = true;
+                
+                // Fetch config and calculate stats
+                fetchWeeklyConfig()
+                    .then(config => {
+                        return calculateWeeklyStats(config);
+                    })
+                    .then(results => {
+                        displayWeeklyResults(results);
+                        weeklyStatsLoader.style.display = 'none';
+                        weeklyStatsContent.style.display = 'block';
+                        confirmWeeklyStatsBtn.disabled = false;
+                    })
+                    .catch(error => {
+                        console.error('Error calculating weekly stats:', error);
+                        weeklyStatsLoader.style.display = 'none';
+                        weeklyStatsContent.innerHTML = `<div class="alert alert-danger">Произошла ошибка при подсчете: ${error.message}</div>`;
+                        weeklyStatsContent.style.display = 'block';
+                    });
+            });
+            
+            // Confirm weekly stats button click handler
+            confirmWeeklyStatsBtn.addEventListener('click', function() {
+                weeklyStatsLoader.style.display = 'flex';
+                weeklyStatsContent.style.display = 'none';
+                confirmWeeklyStatsBtn.disabled = true;
+                
+                // Send results to server
+                submitWeeklyResults()
+                    .then(() => {
+                        weeklyModal.hide();
+                        confirmModal.show();
+                    })
+                    .catch(error => {
+                        console.error('Error submitting weekly results:', error);
+                        weeklyStatsLoader.style.display = 'none';
+                        weeklyStatsContent.innerHTML += `<div class="alert alert-danger mt-3">Ошибка при отправке результатов: ${error.message}</div>`;
+                        weeklyStatsContent.style.display = 'block';
+                        confirmWeeklyStatsBtn.disabled = false;
+                    });
+            });
+            
+            // Reset stats button click handler
+            resetStatsBtn.addEventListener('click', function() {
+                resetModeratorStats()
+                    .then(() => {
+                        confirmModal.hide();
+                        window.location.reload(); // Reload page to show updated stats
+                    })
+                    .catch(error => {
+                        console.error('Error resetting stats:', error);
+                        const modalBody = confirmationModal.querySelector('.modal-body');
+                        modalBody.innerHTML = `<div class="alert alert-danger">Ошибка при обнулении статистики: ${error.message}</div>`;
+                    });
+            });
+            
+                function openConfigModal(norm, coins, warns) {
+    document.getElementById('weeklyNorm').value = norm
+    document.getElementById('coins').value = coins
+    document.getElementById('warns').value = warns
+    document.getElementById('configModal').style.display = 'block'
+  }
+
+  function closeConfigModal() {
+    document.getElementById('configModal').style.display = 'none'
+  }
+
+  document.getElementById('configForm').addEventListener('submit', async function(e) {
+    e.preventDefault()
+
+    const weeklyNorm = parseInt(document.getElementById('weeklyNorm').value)
+    const coins = parseInt(document.getElementById('coins').value)
+    const warns = parseInt(document.getElementById('warns').value)
+
+    try {
+      const res = await fetch('/api/moderconfig/update', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          weeklyNorm,
+          coins,
+          warns
+        })
+      })
+
+      const data = await res.json()
+      if (res.ok) {
+        alert('Конфиг обновлён')
+        closeConfigModal()
+        location.reload()
+      } else {
+        alert('Ошибка: ' + data.message)
+      }
+    } catch (err) {
+      console.error(err)
+      alert('Ошибка сервера')
+    }
+  })
+            
+            // Initialize weekly norm configuration in modal
+            function initializeWeeklyNormConfig() {
+                fetchWeeklyConfig()
+                    .then(config => {
+                        document.getElementById('weeklyNorm').textContent = config.weeklyNorm;
+                        document.getElementById('weeklyBonusReward').textContent = config.weeklyBonusReward;
+                        document.getElementById('weeklyCoinsReward').textContent = config.weeklyCoinsReward;
+                        document.getElementById('excessBonusReward').textContent = config.excessBonusReward;
+                        document.getElementById('excessBonusPerActions').textContent = config.excessBonusPerActions;
+                        document.getElementById('excessCoinsReward').textContent = config.excessCoinsReward;
+                        document.getElementById('excessCoinsPerActions').textContent = config.excessCoinsPerActions;
+                    })
+                    .catch(error => {
+                        console.error('Error fetching weekly config:', error);
+                    });
+            }
+            
+            // Fetch weekly configuration from server
+            function fetchWeeklyConfig() {
+                return fetch('/api/moderconfig')
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Failed to fetch weekly configuration');
+                        }
+                        return response.json();
+                    });
+            }
+            
+            // Calculate weekly stats based on config and moderator data
+            function calculateWeeklyStats(config) {
+                // Get all rows from the table
+                const table = document.getElementById('moderator-stats-table');
+                const rows = Array.from(table.querySelectorAll('tbody tr:not(.skeleton-row)'));
+                
+                // Extract data and calculate rewards
+                return rows.map(row => {
+                    const moderatorName = row.querySelector('.moderator-name').textContent.trim();
+                    const moderatorLevel = parseInt(row.querySelector('.level-badge').textContent.trim());
+                    const isActive = row.getAttribute('data-status') === 'active';
+                    const totalActions = parseInt(row.querySelector('.total-cell').textContent.trim());
+                    
+                    // Calculate rewards according to config
+                    const metNorm = totalActions >= config.weeklyNorm;
+                    let bonusReward = 0;
+                    let coinsReward = 0;
+                    
+                    if (metNorm) {
+                        // Base rewards for meeting norm
+                        bonusReward = config.weeklyBonusReward;
+                        coinsReward = config.weeklyCoinsReward;
+                        
+                        // Additional rewards for exceeding norm
+                        if (totalActions > config.weeklyNorm) {
+                            const excessActions = totalActions - config.weeklyNorm;
+                            bonusReward += Math.floor(excessActions / config.excessBonusPerActions) * config.excessBonusReward;
+                            coinsReward += Math.floor(excessActions / config.excessCoinsPerActions) * config.excessCoinsReward;
+                        }
+                    }
+                    
+                    return {
+                        moderatorName,
+                        totalActions,
+                        normalizedActions: isActive ? totalActions : 0, // Only count actions for active moderators
+                        level: moderatorLevel,
+                        isActive,
+                        metNorm,
+                        bonusReward,
+                        coinsReward
+                    };
+                }).filter(mod => mod.isActive); // Filter out inactive moderators
+            }
+            
+            // Display weekly results in the modal table
+            function displayWeeklyResults(results) {
+                weeklyResultsBody.innerHTML = '';
+                
+                results.forEach(result => {
+                    const row = document.createElement('tr');
+                    row.className = result.metNorm ? 'table-success' : 'table-danger';
+                    
+                    row.innerHTML = `
+                        <td>${result.moderatorName}</td>
+                        <td>${result.totalActions}</td>
+                        <td>
+                            <span class="status-badge ${result.metNorm ? 'status-active' : 'status-inactive'}">
+                                ${result.metNorm ? 'Выполнена' : 'Не выполнена'}
+                            </span>
+                        </td>
+                        <td>
+                            ${result.metNorm ? 
+                                `<div class="rewards-info">
+                                    <span class="reward-item"><i class="fas fa-star"></i> ${result.bonusReward} бонусов</span>
+                                    <span class="reward-item"><i class="fas fa-coins"></i> ${result.coinsReward} монет</span>
+                                 </div>` : 
+                                '<span class="text-muted">Нет награды</span>'}
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-secondary exclude-btn" data-moderator="${result.moderatorName}" title="Исключить из подсчета">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </td>
+                    `;
+                    
+                    weeklyResultsBody.appendChild(row);
+                });
+                
+                // Add event listeners to exclude buttons
+                document.querySelectorAll('.exclude-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const moderatorName = this.getAttribute('data-moderator');
+                        this.closest('tr').remove();
+                        
+                        // Re-check if we have any remaining rows
+                        if (weeklyResultsBody.querySelectorAll('tr').length === 0) {
+                            weeklyResultsBody.innerHTML = '<tr><td colspan="5" class="text-center">Нет активных модераторов для подсчета</td></tr>';
+                            confirmWeeklyStatsBtn.disabled = true;
+                        }
+                    });
+                });
+                
+                // Check if we have any results
+                if (results.length === 0) {
+                    weeklyResultsBody.innerHTML = '<tr><td colspan="5" class="text-center">Нет активных модераторов для подсчета</td></tr>';
+                    confirmWeeklyStatsBtn.disabled = true;
+                }
+            }
+            
+            // Submit weekly results to server
+            function submitWeeklyResults() {
+                // Get all rows from the results table
+                const resultRows = Array.from(weeklyResultsBody.querySelectorAll('tr'));
+                
+                // Extract data from rows
+                const results = resultRows.map(row => {
+                    const cells = row.querySelectorAll('td');
+                    if (cells.length < 4) return null;
+                    
+                    return {
+                        moderatorName: cells[0].textContent.trim(),
+                        totalActions: parseInt(cells[1].textContent.trim()),
+                        metNorm: row.classList.contains('table-success'),
+                        bonusReward: row.classList.contains('table-success') ? 
+                            parseInt(cells[3].querySelector('.reward-item:nth-child(1)').textContent.match(/\d+/)[0]) : 0,
+                        coinsReward: row.classList.contains('table-success') ? 
+                            parseInt(cells[3].querySelector('.reward-item:nth-child(2)').textContent.match(/\d+/)[0]) : 0
+                    };
+                }).filter(Boolean); // Filter out any null entries
+                
+                // Send results to server
+                return fetch('/api/weekly-stats/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ results })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(data => {
+                            throw new Error(data.error || 'Failed to submit weekly results');
+                        });
+                    }
+                    return response.json();
+                });
+            }
+            
+            // Reset moderator stats
+            function resetModeratorStats() {
+                return fetch('/api/moderator-stats/reset', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(data => {
+                            throw new Error(data.error || 'Failed to reset moderator stats');
+                        });
+                    }
+                    return response.json();
+                });
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            // ====== НАСТРОЙКИ СОРТИРОВКИ И ФИЛЬТРАЦИИ =======
+            initializeTable();
+            initializeTheme();
+            initializeSidebar();
+            initializeResizableColumns();
+            initializeTablePagination();
+            initializeLazyLoading();
+        
+            // ====== ФУНКЦИИ ИНИЦИАЛИЗАЦИИ ======
+            function initializeTable() {
+                const table = document.getElementById('moderator-stats-table');
+                initializeTableSorting(table);
+                initializeTableFilters();
+                initializeTableSearch();
+            }
+        
+            function initializeTheme() {
+                const themeToggle = document.getElementById('themeToggle');
+                const themeIcon = document.getElementById('themeIcon');
+                const body = document.body;
+        
+                themeToggle.addEventListener('click', function() {
+                    body.classList.toggle('dark-theme');
+                    themeIcon.classList.toggle('fa-sun');
+                    themeIcon.classList.toggle('fa-moon');
+                    localStorage.setItem('theme', body.classList.contains('dark-theme') ? 'dark' : 'light');
+                });
+        
+                // Initialize theme from localStorage
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'dark') {
+                    body.classList.add('dark-theme');
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                }
+            }
+        
+            function initializeSidebar() {
+                const sidebarToggle = document.getElementById('sidebarToggle');
+                const sidebar = document.getElementById('sidebar');
+                const pinSidebarBtn = document.getElementById('pinSidebar');
+                const unpinSidebarBtn = document.getElementById('unpinSidebar');
+        
+                sidebarToggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('show');
+                });
+        
+                pinSidebarBtn.addEventListener('click', () => {
+                    sidebar.classList.remove('collapsed');
+                    localStorage.removeItem('sidebarCollapsed');
+                });
+        
+                unpinSidebarBtn.addEventListener('click', () => {
+                    sidebar.classList.add('collapsed');
+                    localStorage.setItem('sidebarCollapsed', 'true');
+                });
+        
+                // Initialize sidebar state from localStorage
+                const sidebarCollapsed = localStorage.getItem('sidebarCollapsed');
+                if (sidebarCollapsed === 'true') {
+                    sidebar.classList.add('collapsed');
+                }
+            }
+        
+            function initializeTableSorting(table) {
+                const headers = table.querySelectorAll('thead th');
+                let currentSortColumn = null;
+                let currentSortDirection = 1;
+        
+                headers.forEach(header => {
+                    header.addEventListener('click', () => {
+                        const sortKey = header.getAttribute('data-sort');
+                        
+                        // Update sort direction
+                        if (currentSortColumn === sortKey) {
+                            currentSortDirection *= -1;
+                        } else {
+                            currentSortDirection = 1;
+                            currentSortColumn = sortKey;
+                        }
+                        
+                        // Get all rows
+                        const rows = Array.from(table.querySelectorAll('tbody tr:not(.skeleton-row)'));
+                        
+                        // Sort rows
+                        rows.sort((rowA, rowB) => {
+                            let valueA, valueB;
+                            
+                            if (sortKey === 'nickname') {
+                                valueA = rowA.querySelector('.moderator-name')?.textContent.trim() || '';
+                                valueB = rowB.querySelector('.moderator-name')?.textContent.trim() || '';
+                                return currentSortDirection * valueA.localeCompare(valueB);
+                            } else if (sortKey === 'level') {
+                                valueA = parseInt(rowA.querySelector('.level-badge')?.textContent.trim() || '0');
+                                valueB = parseInt(rowB.querySelector('.level-badge')?.textContent.trim() || '0');
+                            } else if (sortKey === 'status') {
+                                valueA = rowA.getAttribute('data-status') === 'active' ? 1 : 0;
+                                valueB = rowB.getAttribute('data-status') === 'active' ? 1 : 0;
+                            } else if (sortKey === 'post') {
+                                valueA = rowA.cells[1]?.textContent.trim() || '';
+                                valueB = rowB.cells[1]?.textContent.trim() || '';
+                                return currentSortDirection * valueA.localeCompare(valueB);
+                            } else {
+                                // For other numeric columns
+                                const cellIndexMap = {
+                                    'messages': 4,
+                                    'addroles': 5,
+                                    'removeroles': 6,
+                                    'acceptroles': 7,
+                                    'decineroles': 8,
+                                    'forms': 9,
+                                    'pm': 10,
+                                    'bans': 11,
+                                    'mutes': 12,
+                                    'kicks': 13,
+                                    'reports': 14,
+                                    'total': 15
+                                };
+                                
+                                const cellIndex = cellIndexMap[sortKey];
+                                if (cellIndex !== undefined && rowA.cells[cellIndex] && rowB.cells[cellIndex]) {
+                                    valueA = parseInt(rowA.cells[cellIndex].textContent.trim()) || 0;
+                                    valueB = parseInt(rowB.cells[cellIndex].textContent.trim()) || 0;
+                                } else {
+                                    valueA = 0;
+                                    valueB = 0;
+                                }
+                            }
+                            
+                            return currentSortDirection * (valueA - valueB);
+                        });
+                        
+                        // Update UI for sort direction
+                        headers.forEach(h => {
+                            const icon = h.querySelector('i');
+                            if (icon) icon.className = 'fas fa-sort';
+                        });
+                        
+                        const headerIcon = header.querySelector('i');
+                        if (headerIcon) {
+                            headerIcon.className = currentSortDirection === 1 
+                                ? 'fas fa-sort-up' 
+                                : 'fas fa-sort-down';
+                        }
+                        
+                        // Remove all rows (except skeletons)
+                        const tbody = table.querySelector('tbody');
+                        Array.from(tbody.querySelectorAll('tr:not(.skeleton-row)')).forEach(row => {
+                            tbody.removeChild(row);
+                        });
+                        
+                        // Add sorted rows with animation
+                        rows.forEach((row, index) => {
+                            row.style.animationDelay = `${index * 0.03}s`;
+                            row.classList.add('fade-in');
+                            tbody.appendChild(row);
+                        });
+        
+                        // Trigger pagination refresh
+                        refreshPagination();
+                    });
+                });
+            }
+        
+            function initializeTableFilters() {
+                const filterBtns = document.querySelectorAll('.filter-btn');
+                const table = document.getElementById('moderator-stats-table');
+                
+                filterBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const filter = btn.getAttribute('data-filter');
+                        
+                        // Update active button
+                        filterBtns.forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        
+                        // Filter rows
+                        const rows = table.querySelectorAll('tbody tr:not(.skeleton-row)');
+                        rows.forEach(row => {
+                            if (filter === 'all' || row.getAttribute('data-status') === filter) {
+                                row.classList.remove('filtered-out');
+                            } else {
+                                row.classList.add('filtered-out');
+                            }
+                        });
+        
+                        // Trigger pagination refresh
+                        refreshPagination();
+                    });
+                });
+            }
+        
+            function initializeTableSearch() {
+                const searchInput = document.getElementById('moderator-search');
+                const table = document.getElementById('moderator-stats-table');
+                
+                searchInput.addEventListener('input', () => {
+                    const searchTerm = searchInput.value.toLowerCase().trim();
+                    
+                    const rows = table.querySelectorAll('tbody tr:not(.skeleton-row)');
+                    rows.forEach(row => {
+                        const moderatorName = row.querySelector('.moderator-name')?.textContent.toLowerCase() || '';
+                        const moderatorPosition = row.cells[1]?.textContent.toLowerCase() || '';
+                        
+                        if (moderatorName.includes(searchTerm) || moderatorPosition.includes(searchTerm)) {
+                            row.classList.remove('search-hidden');
+                        } else {
+                            row.classList.add('search-hidden');
+                        }
+                    });
+        
+                    // Trigger pagination refresh
+                    refreshPagination();
+                });
+            }
+        
+            // ====== ИЗМЕНЯЕМЫЕ СТОЛБЦЫ ======
+            function initializeResizableColumns() {
+                const table = document.getElementById('moderator-stats-table');
+                const thead = table.querySelector('thead');
+                const headers = thead.querySelectorAll('th');
+                
+                // Save initial column widths
+                const initialWidths = [];
+                headers.forEach((header, index) => {
+                    initialWidths[index] = header.offsetWidth;
+                    
+                    // Create resize handle
+                    const resizeHandle = document.createElement('div');
+                    resizeHandle.className = 'resize-handle';
+                    header.appendChild(resizeHandle);
+                    header.style.position = 'relative';
+                    
+                    // Double click to reset width
+                    resizeHandle.addEventListener('dblclick', (e) => {
+                        header.style.width = initialWidths[index] + 'px';
+                        saveColumnWidths();
+                        e.stopPropagation();
+                    });
+                    
+                    // Resize functionality
+                    resizeHandle.addEventListener('mousedown', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        const startX = e.pageX;
+                        const startWidth = header.offsetWidth;
+                        
+                        document.body.classList.add('resizing-column');
+                        
+                        function onMouseMove(e) {
+                            const width = startWidth + e.pageX - startX;
+                            if (width > 50) {
+                                header.style.width = width + 'px';
+                            }
+                        }
+                        
+                        function onMouseUp() {
+                            document.removeEventListener('mousemove', onMouseMove);
+                            document.removeEventListener('mouseup', onMouseUp);
+                            document.body.classList.remove('resizing-column');
+                            saveColumnWidths();
+                        }
+                        
+                        document.addEventListener('mousemove', onMouseMove);
+                        document.addEventListener('mouseup', onMouseUp);
+                    });
+                });
+                
+                // Load saved column widths
+                loadColumnWidths();
+            }
+        
+            function saveColumnWidths() {
+                const table = document.getElementById('moderator-stats-table');
+                const headers = table.querySelectorAll('thead th');
+                const widths = [];
+                
+                headers.forEach(header => {
+                    widths.push(header.style.width || '');
+                });
+                
+                localStorage.setItem('columnWidths', JSON.stringify(widths));
+            }
+            
+            function loadColumnWidths() {
+                const table = document.getElementById('moderator-stats-table');
+                const headers = table.querySelectorAll('thead th');
+                const savedWidths = JSON.parse(localStorage.getItem('columnWidths') || '[]');
+                
+                headers.forEach((header, index) => {
+                    if (savedWidths[index]) {
+                        header.style.width = savedWidths[index];
+                    }
+                });
+            }
+        
+            // ====== ПАГИНАЦИЯ ======
+            let currentPage = 1;
+            let rowsPerPage = 10;
+            
+            function initializeTablePagination() {
+                const prevBtn = document.getElementById('prev-page');
+                const nextBtn = document.getElementById('next-page');
+                
+                prevBtn.addEventListener('click', () => {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        updatePagination();
+                    }
+                });
+                
+                nextBtn.addEventListener('click', () => {
+                    const totalPages = getTotalPages();
+                    if (currentPage < totalPages) {
+                        currentPage++;
+                        updatePagination();
+                    }
+                });
+                
+                // Initialize pagination
+                refreshPagination();
+            }
+            
+            function getTotalPages() {
+                const table = document.getElementById('moderator-stats-table');
+                const visibleRows = getVisibleRows(table);
+                return Math.ceil(visibleRows.length / rowsPerPage);
+            }
+        
+            function getVisibleRows(table) {
+                return Array.from(table.querySelectorAll('tbody tr:not(.skeleton-row):not(.filtered-out):not(.search-hidden)'));
+            }
+            
+            function updatePagination() {
+                const table = document.getElementById('moderator-stats-table');
+                const visibleRows = getVisibleRows(table);
+                const totalPages = Math.max(1, getTotalPages());
+                
+                // Update page info
+                document.getElementById('current-page').textContent = currentPage;
+                document.getElementById('total-pages').textContent = totalPages;
+                
+                // Update button states
+                document.getElementById('prev-page').disabled = currentPage <= 1;
+                document.getElementById('next-page').disabled = currentPage >= totalPages;
+                
+                // Show/hide rows based on current page
+                visibleRows.forEach((row, index) => {
+                    const startIndex = (currentPage - 1) * rowsPerPage;
+                    const endIndex = startIndex + rowsPerPage - 1;
+                    
+                    if (index >= startIndex && index <= endIndex) {
+                        row.classList.remove('pagination-hidden');
+                    } else {
+                        row.classList.add('pagination-hidden');
+                    }
+                });
+            }
+            
+            function refreshPagination() {
+                currentPage = 1;
+                updatePagination();
+            }
+        
+            // ====== ИМИТАЦИЯ ЗАГРУЗКИ ДАННЫХ ======
+            function initializeLazyLoading() {
+                // Показываем скелетон загрузки
+                showLoadingSkeletons();
+                
+                // Имитируем задержку загрузки данных
+                setTimeout(() => {
+                    hideLoadingSkeletons();
+                    showActualData();
+                }, 800);
+            }
+            
+            function showLoadingSkeletons() {
+                const table = document.getElementById('moderator-stats-table');
+                const tbody = table.querySelector('tbody');
+                const actualRows = Array.from(tbody.querySelectorAll('tr:not(.skeleton-row)'));
+                
+                // Скрываем реальные данные
+                actualRows.forEach(row => {
+                    row.classList.add('hidden-data');
+                });
+                
+                // Добавляем скелетон-строки
+                for (let i = 0; i < 10; i++) {
+                    const skeletonRow = createSkeletonRow();
+                    tbody.appendChild(skeletonRow);
+                }
+            }
+            
+            function createSkeletonRow() {
+                const row = document.createElement('tr');
+                row.className = 'skeleton-row';
+                
+                // Создаем 16 ячеек для скелетона (по количеству столбцов)
+                for (let i = 0; i < 16; i++) {
+                    const cell = document.createElement('td');
+                    if (i === 0) {
+                        // Первая ячейка - аватар и имя
+                        cell.innerHTML = `
+                            <div class="moderator-wrapper">
+                                <div class="avatar-container skeleton-pulse"></div>
+                                <div class="moderator-details">
+                                    <div class="skeleton-pulse skeleton-text"></div>
+                                    <div class="skeleton-pulse skeleton-text-small"></div>
+                                </div>
+                            </div>
+                        `;
+                    } else if (i === 2) {
+                        // Ячейка уровня
+                        cell.innerHTML = `<div class="level-badge skeleton-pulse"></div>`;
+                    } else if (i === 3) {
+                        // Ячейка статуса
+                        cell.innerHTML = `<span class="status-badge skeleton-pulse"></span>`;
+                    } else {
+                        // Остальные ячейки
+                        cell.innerHTML = `<div class="skeleton-pulse skeleton-text-center"></div>`;
+                    }
+                    row.appendChild(cell);
+                }
+                
+                return row;
+            }
+            
+            function hideLoadingSkeletons() {
+                const skeletons = document.querySelectorAll('.skeleton-row');
+                skeletons.forEach(skeleton => {
+                    skeleton.classList.add('fade-out');
+                    setTimeout(() => {
+                        skeleton.remove();
+                    }, 300);
+                });
+            }
+            
+            function showActualData() {
+                const actualRows = document.querySelectorAll('tr.hidden-data');
+                actualRows.forEach((row, index) => {
+                    setTimeout(() => {
+                        row.classList.remove('hidden-data');
+                        row.classList.add('fade-in');
+                    }, index * 50);
+                });
+                
+                // Обновляем информацию о пагинации
+                refreshPagination();
+            }
+        
+            // ====== ВИРТУАЛИЗАЦИЯ ДЛЯ ОПТИМИЗАЦИИ ПРОИЗВОДИТЕЛЬНОСТИ ======
+            function initializeTableVirtualization() {
+                const table = document.getElementById('moderator-stats-table');
+                const tbody = table.querySelector('tbody');
+                const allRows = Array.from(tbody.querySelectorAll('tr:not(.skeleton-row)'));
+                
+                if (allRows.length > 50) { // Применяем виртуализацию только для больших таблиц
+                    const tableWrapper = table.closest('.table-wrapper');
+                    
+                    let lastScrollTop = 0;
+                    let ticking = false;
+                    
+                    tableWrapper.addEventListener('scroll', () => {
+                        lastScrollTop = tableWrapper.scrollTop;
+                        
+                        if (!ticking) {
+                            window.requestAnimationFrame(() => {
+                                updateVisibleRows(tableWrapper, allRows, lastScrollTop);
+                                ticking = false;
+                            });
+                            ticking = true;
+                        }
+                    });
+                    
+                    // Инициализируем видимые строки
+                    updateVisibleRows(tableWrapper, allRows, 0);
+                }
+            }
+            
+            function updateVisibleRows(container, allRows, scrollTop) {
+                const containerHeight = container.clientHeight;
+                const buffer = containerHeight; // Буфер сверху и снизу
+                
+                const rowHeight = allRows[0]?.offsetHeight || 60;
+                const visibleStart = Math.floor((scrollTop - buffer) / rowHeight);
+                const visibleEnd = Math.ceil((scrollTop + containerHeight + buffer) / rowHeight);
+                
+                allRows.forEach((row, index) => {
+                    if (index >= visibleStart && index <= visibleEnd) {
+                        row.classList.remove('virtual-hidden');
+                    } else {
+                        row.classList.add('virtual-hidden');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

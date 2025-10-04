@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://mdbcdn.b-cdn.net/wp-content/themes/mdbootstrap4/docs-app/css/dist/mdb5/standard/core.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+    <link rel="stylesheet" href="/css/server-settings.css">
+    <title>Настройки сервера</title>
+</head>
+<style>
+    /* Multi-select enhancements */
+    .hs-select-container {
+      position: relative;
+      width: 100%;
+    }
+    
+    .hs-select-toggle {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      min-height: 38px;
+      padding: 6px 12px;
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    
+    .dark .hs-select-toggle {
+      background-color: rgba(32, 33, 36, 0.85);
+      border-color: #444;
+      color: #e0e0e0;
+    }
+    
+    .hs-select-toggle:focus, .hs-select-toggle:hover {
+      border-color: #7c85f1;
+      box-shadow: 0 0 0 2px rgba(124, 133, 241, 0.25);
+    }
+    
+    .hs-select-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-top: 4px;
+      padding: 6px;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      display: none;
+    }
+    
+    .dark .hs-select-dropdown {
+      background-color: #2d2d2d;
+      border-color: #444;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+    
+    .hs-select-dropdown.show {
+      display: block;
+    }
+    
+    .hs-select-search {
+      padding: 8px;
+      margin-bottom: 8px;
+      width: 100%;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background-color: #f9f9f9;
+    }
+    
+    .dark .hs-select-search {
+      background-color: #333;
+      border-color: #444;
+      color: #e0e0e0;
+    }
+    
+    .hs-select-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+    
+    .hs-select-option:hover {
+      background-color: #f0f0f0;
+    }
+    
+    .dark .hs-select-option:hover {
+      background-color: #3d3d3d;
+    }
+    
+    .hs-select-option.selected {
+      background-color: rgba(124, 133, 241, 0.1);
+    }
+    
+    .dark .hs-select-option.selected {
+      background-color: rgba(124, 133, 241, 0.2);
+    }
+    
+    .hs-select-option-checkmark {
+      display: none;
+    }
+    
+    .hs-select-option.selected .hs-select-option-checkmark {
+      display: inline-flex;
+      color: #7c85f1;
+    }
+    
+    .hs-select-tag {
+      display: inline-flex;
+      align-items: center;
+      background-color: #f0f1fd;
+      border-radius: 4px;
+      padding: 2px 6px;
+      margin: 2px;
+      font-size: 12px;
+    }
+    
+    .dark .hs-select-tag {
+      background-color: #3a3d5a;
+    }
+    
+    .hs-select-tag-remove {
+      margin-left: 4px;
+      cursor: pointer;
+      color: #666;
+    }
+    
+    .dark .hs-select-tag-remove {
+      color: #aaa;
+    }
+    
+    .hs-select-tag-remove:hover {
+      color: #ff5555;
+    }
+    
+    .no-results {
+      padding: 8px;
+      color: #888;
+      text-align: center;
+      font-style: italic;
+    }
+    
+    /* Scrollbar styling */
+    .hs-select-dropdown::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    .hs-select-dropdown::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+    
+    .dark .hs-select-dropdown::-webkit-scrollbar-track {
+      background: #333;
+    }
+    
+    .hs-select-dropdown::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 4px;
+    }
+    
+    .dark .hs-select-dropdown::-webkit-scrollbar-thumb {
+      background: #555;
+    }
+    
+    .hs-select-dropdown::-webkit-scrollbar-thumb:hover {
+      background: #999;
+    }
+    
+    .dark .hs-select-dropdown::-webkit-scrollbar-thumb:hover {
+      background: #777;
+    }
+    </style>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo_item">
+            <i class="bx bx-menu" id="sidebarOpen"></i>
+            <a href="/"><img src="https://i.imgur.com/lhJUABf.png" alt="Keeper Inc."></a>
+            <span class="navbar-title">Mod</span>
+        </div>
+
+        <div class="navbar_content">
+            <i class="bx bx-sun" id="darkLight"></i>
+            <i id="bellIcon" class="bx bx-bell"></i>
+            <div id="popup" style="display: none; position: absolute; top: 70px; right: -95px; transform: translateX(-50%); z-index: 1001;">
+                <p>Здесь будут новости</p>
+                <button id="closePopup">Закрыть</button>
+            </div>
+            <a href="/profile"><img src="<%= avatarUrl %>" alt="" class="profile" /></a>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="menu_content">
+            <ul class="menu_items">
+                <li class="item">
+                    <a href="/main" class="nav_link">
+                        <span class="navlink_icon"><i class="bx bx-home-alt"></i></span>
+                        <span class="navlink">Главная</span>
+                    </a>
+                </li>
+                <li class="item">
+                    <a href="/profile" class="nav_link">
+                        <span class="navlink_icon"><i class="bx bx-grid-alt"></i></span>
+                        <span class="navlink">Профиль</span>
+                    </a>
+                </li>
+                <li class="item">
+                    <a href="/logs" class="nav_link">
+                        <span class="navlink_icon"><i class="bx bxs-magic-wand"></i></span>
+                        <span class="navlink">Логи Discord</span>
+                    </a>
+                </li>
+                <li class="item">
+                    <a href="/inactive-form" class="nav_link">
+                        <span class="navlink_icon"><i class="bx bx-medal"></i></span>
+                        <span class="navlink">Неактивы</span>
+                    </a>
+                </li>
+                <li class="item">
+                    <a href="/gmpanel" class="nav_link">
+                        <span class="navlink_icon"><i class="bx bx-loader-circle"></i></span>
+                        <span class="navlink">Панель Гл. Мод.</span>
+                    </a>
+                </li>
+                <li class="item">
+                    <a href="/verified-moderators" class="nav_link">
+                        <span class="navlink_icon"><i class="bx bx-layer"></i></span>
+                        <span class="navlink">Вериф. Аккаунты</span>
+                    </a>
+                </li>
+                <li class="item">
+                    <a href="/settings" class="nav_link">
+                        <span class="navlink_icon"><i class="bx bx-cog"></i></span>
+                        <span class="navlink">Настройки</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="bottom_content">
+                <div class="bottom expand_sidebar"><span>Закрепить</span><i class="bx bx-log-in"></i></div>
+                <div class="bottom collapse_sidebar"><span>Открепить</span><i class="bx bx-log-out"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container">
+        <div class="setting-title">
+            <h1>Настройки сервера: <%= guildName %></h1>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active-tab" onclick="showTab('channels')">Каналы</div>
+            <div class="tab" onclick="showTab('roles')">Роли</div>
+            <div class="tab" onclick="showTab('switches')">Переключатели</div>
+        </div>
+
+        <!-- Channels Tab Content -->
+        <div class="content-block active" id="channels">
+            <h2 id="channels-header">Каналы</h2>
+            <% for (const [group, groupChannels] of Object.entries(channels)) { %>
+                <div class="channel-group">
+                    <h3 id="group-<%= group %>"><%= group %></h3>
+                    <ul>
+                        <% for (const [key, name] of Object.entries(groupChannels)) { %>
+                            <li>
+                                <div class="channel-type-icon">
+                                    <% if (key.toLowerCase().includes('category')) { %>
+                                        <i class="fas fa-folder"></i>
+                                    <% } else if (key.toLowerCase().includes('voice')) { %>
+                                        <i class="fas fa-bullhorn"></i>
+                                    <% } else { %>
+                                        <i class="fas fa-hashtag"></i>
+                                    <% } %>
+                                </div>
+                                <b id="channel-key-<%= key %>"><%= key %>:</b> 
+                                <div class="custom-select-container">
+                                    <select name="<%= key %>" onchange="updateChannel('<%= key %>', this.value)">
+                                        <option value="">Выберите канал</option>
+                                        <% 
+                                        let currentChannelFound = false;
+                                        let currentChannelName = '';
+                                        
+                                        // Loop through all channels to find if the current one exists
+                                        Object.entries(guildData.channels).forEach(([id, channel]) => {
+                                            let icon = '📄';
+                                            if (channel.type === 'category') icon = '📁';
+                                            else if (channel.type === 'voice') icon = '🔊';
+                                            else if (channel.type === 'text') icon = '#️⃣';
+                                            else if (channel.type === 'news') icon = '📢';
+                                            else if (channel.type === 'forum') icon = '💬';
+                                            
+                                            // Check if this is the currently selected channel
+                                            const isSelected = name === channel.name;
+                                            if (isSelected) {
+                                                currentChannelFound = true;
+                                                currentChannelName = channel.name;
+                                            }
+                                        %>
+                                            <option value="<%= id %>" <%= isSelected ? 'selected' : '' %> data-type="<%= channel.type %>">
+                                                <%= icon %> <%= channel.name %>
+                                            </option>
+                                        <% }); %>
+                                        
+                                        <% if (!currentChannelFound && name && name !== 'Выберите канал') { %>
+                                            <!-- Add the current channel as an option even if it's not found in guild channels -->
+                                            <option value="" selected>⚠️ <%= name %> (не найден)</option>
+                                        <% } %>
+                                    </select>
+                                    <div class="custom-select-arrow">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                            </li>
+                        <% } %>
+                    </ul>
+                </div>
+            <% } %>
+        </div>
+    
+        <!-- Roles Tab Content -->
+        <div class="content-block" id="roles">
+            <h2 id="roles-header">Роли</h2>
+            <div class="role-group">
+                <% Object.entries(roles.roles).forEach(([key, role]) => { %>
+                    <div class="role">
+                        <div class="role-circle" style="background-color: <%= role.color || '#99AAB5' %>"></div>
+                        <div class="role-info">
+                            <span class="role-key" id="role-key-<%= key %>"><%= key %>:</span>
+                            <% const isArrayRole = ['tickets', 'rolesGladm', 'manageBot', 'mutes', 'bans', 'kicks', 'unmutes', 'unbans', 'getlogs', 'economy', 'management', 'famcreate', 'snews', 'mroles', 'bform', 'antiSliv', 'vips', 'lvlrole'].includes(key); %>
+                            
+                            <% if(isArrayRole) { %>
+                                <div class="custom-select-container multi-select-container">
+                                    <select class="multi-select" name="<%= key %>" multiple="multiple" data-role-key="<%= key %>">
+                                        <% Object.entries(guildRoles).forEach(([id, guildRole]) => { %>
+                                            <% 
+                                                // Check if this role is selected (in the array)
+                                                const isSelected = Array.isArray(role) && role.includes(id);
+                                            %>
+                                            <option value="<%= id %>" <%= isSelected ? 'selected' : '' %> data-color="<%= guildRole.color || '#99AAB5' %>">
+                                                <%= guildRole.name %>
+                                            </option>
+                                        <% }); %>
+                                    </select>
+                                </div>
+                            <% } else { %>
+                                <div class="custom-select-container">
+                                    <select name="<%= key %>" onchange="updateRole('<%= key %>', this.value)">
+                                        <option value="">Выберите роль</option>
+                                        <% 
+                                        let currentRoleFound = false;
+                                        Object.entries(guildRoles).forEach(([id, guildRole]) => { 
+                                            const isSelected = role.id === id;
+                                            if (isSelected) currentRoleFound = true;
+                                        %>
+                                            <option value="<%= id %>" <%= isSelected ? 'selected' : '' %> style="color: <%= guildRole.color || '#99AAB5' %>">
+                                                <%= guildRole.name %>
+                                            </option>
+                                        <% }); %>
+                                        
+                                        <% if (!currentRoleFound && role.name && role.name !== 'Выберите роль') { %>
+                                            <option value="<%= role.id %>" selected>⚠️ <%= role.name %> (не найдена)</option>
+                                        <% } %>
+                                    </select>
+                                    <div class="custom-select-arrow">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+    
+        <!-- Switches Tab Content -->
+        <div class="content-block" id="switches">
+            <h2 id="switches-header">Переключатели</h2>
+            <div>
+                <% for (const [key, value] of Object.entries(switches)) { %>
+                    <div class="switch-item" id="switch-item-<%= key %>">
+                        <b id="switch-key-<%= key %>"><%= key %>:</b>
+                        <label class="switch">
+                            <input type="checkbox" <%= value ? 'checked' : '' %> onchange="updateSwitch('<%= key %>', this.checked)">
+                            <span class="slider round"></span>
+                            <span class="switch-status-text <%= value ? 'status-active' : 'status-inactive' %>">
+                                
+                            </span>
+                        </label>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load jQuery and Select2 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
+    <script>
+// Translation dictionary
+const translationDictionary = {
+    // Headers
+    "channels-header": "Каналы",
+    "roles-header": "Роли",
+    "switches-header": "Переключатели",
+    
+    // Groups
+    "group-channels": "Основные настройки каналов",
+    "group-report": "Настройки каналов тикета",
+    "group-privates": "Настройка приватных каналов",
+    "group-fam": "Настройка семейных каналов",
+    
+    // Channels
+    "channel-key-chat": "Текстовый канал команд",
+    "channel-key-cmd": "Текстовый канал команд",
+    "channel-key-punish": "Текстовый канал выдачи наказаний",
+    "channel-key-take": "Текстовый канал снятия ролей",
+    "channel-key-message": "Текстовый канал логирования сообщений",
+    "channel-key-voice": "Текстовый канал логирования голосовых каналов",
+    "channel-key-leave": "Текстовый канал логирования выходов с сервера",
+    "channel-key-logroles": "Текстовый канал логирования действий с фракционными ролями",
+    "channel-key-request": "Текстовый канал, куда приходят заявления на получение фракционной роли",
+    "channel-key-requestNotify": "Текстовый канал уведомлений о рассмотрении роли",
+    "channel-key-notifyPM": "Текстовый канал уведомления пользователей (/pm)",
+    "channel-key-antiSlivChannel": "Текстовый канал логирования системы анти-слив",
+    "channel-key-antiSpamChannel": "Текстовый канал логирования системы анти-спам",
+    "channel-key-reportCategory": "Категория тикетов",
+    "channel-key-reportGladmCategory": "Категория обращений к гл.адм",
+    "channel-key-reportArchive": "Категория архива тикетов",
+    "channel-key-reportLog": "Текстовый канал логирования тикетов",
+    "channel-key-reportGladmLog": "Текстовый канал куда будут сохранятся логи обращений к гл. адм",
+    "channel-key-privatesCategory": "Категория приватов",
+    "channel-key-privatesChannel": "Голосовой канал для создания привата",
+    "channel-key-familyVoiceCategory": "Категория для создания голосовых каналов семей",
+    "channel-key-familyTextCategory": "Категория для создания текстовых каналов семей",
+    
+    // Roles
+    "role-key-moderReg": "Общая роль модерации",
+    "role-key-reportServer": "Роль которая рассматривает тикеты по игровому моду",
+    "role-key-reportDiscord": "Роль которая рассматривает тикеты по дискорду",
+    "role-key-techBot": "Роль Администратора бота",
+    "role-key-muteRole": "Роль мута",
+    "role-key-banRole": "Роль бана",
+    "role-key-newsRole": "Упоминаемая роль при отправке новости",
+    "role-key-rolesGladm": "Роли гл.адм",
+    "role-key-manageBot": "Управление ботом",
+    "role-key-tickets": "Роль управления тикетами",
+    "role-key-mutes": "Роль способная выдать мут",
+    "role-key-bans": "Роль способная выдать бан",
+    "role-key-kicks": "Роль способная выдать кик",
+    "role-key-unmutes": "Роль способная снять мут",
+    "role-key-unbans": "Роль способная снять бан",
+    "role-key-getlogs": "Роль для просмотра логов в боте",
+    "role-key-economy": "Роль для управления экономикой",
+    "role-key-management": "Роль для управления профилями модерации",
+    "role-key-famcreate": "Роль создания семьи",
+    "role-key-snews": "Роль для создания новостей",
+    "role-key-mroles": "Роль для доступа к выдаче ролей командой /mrole",
+    "role-key-bform": "Роли упоминаемые при форме на бан",
+    "role-key-antiSliv": "Роли с иммунитетом к системе анти-слива",
+    "role-key-vips": "Роли VIP",
+    "role-key-lvlrole": "Роли уровней",
+
+    // Переключатели
+    "switch-key-toGladmCategory": "Отправлять обращения к гл.адм сразу в категорию обращений к гл.адм",
+    "switch-key-toGladmTicketLog": "Отправлять логи обращений к гл.адм сразу в канал логирования обращений к гл.адм",
+    "switch-key-useRoleMute": "Использовать роль мута вместо тайм-аута",
+    "switch-key-useRoleBan": "Использовать роль бана вместо обычного системного бана",
+    "switch-key-xpSystemActive": "Система опыта \"Keeper XP System\" включена",
+    "switch-key-roleUserManageActive": "Переключатель защиты от несанкционированной выдачи роли"
+};
+
+// DOM Elements
+const body = document.querySelector("body");
+const darkLight = document.querySelector("#darkLight");
+const sidebar = document.querySelector(".sidebar");
+const submenuItems = document.querySelectorAll(".submenu_item");
+const sidebarOpen = document.querySelector("#sidebarOpen");
+const sidebarClose = document.querySelector(".collapse_sidebar");
+const sidebarExpand = document.querySelector(".expand_sidebar");
+const bellIcon = document.getElementById("bellIcon");
+const popup = document.getElementById("popup");
+
+// Utility Functions
+function translatePage() {
+    const elements = document.querySelectorAll('[data-translate]');
+    elements.forEach((element) => {
+        const key = element.getAttribute('data-translate');
+        if (translationDictionary[key]) {
+            element.innerText = translationDictionary[key];
+        }
+    });
+}
+
+function createBackgroundOverlay() {
+    const backgroundOverlay = document.createElement("div");
+    backgroundOverlay.classList.add("blur-background");
+    return backgroundOverlay;
+}
+
+function findRoleById(id) {
+    if (typeof guildRoles !== 'undefined' && guildRoles[id]) {
+        return guildRoles[id];
+    }
+    return null;
+}
+
+// UI Interaction Functions
+function showTab(tabName) {
+    // Hide all tabs
+    document.querySelectorAll('.content-block').forEach(block => {
+        block.classList.remove('active');
+    });
+    // Show selected tab
+    document.getElementById(tabName).classList.add('active');
+
+    // Highlight the active tab
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.classList.remove('active-tab');
+    });
+    event.target.classList.add('active-tab');
+}
+
+function toggleTheme() {
+    body.classList.toggle("dark");
+    if (body.classList.contains("dark")) {
+        darkLight.classList.replace("bx-sun", "bx-moon");
+        localStorage.setItem("theme", "dark");
+    } else {
+        darkLight.classList.replace("bx-moon", "bx-sun");
+        localStorage.setItem("theme", "light");
+    }
+    
+    // Update Select2 styling after theme change
+    setTimeout(() => {
+        $('.multi-select').select2('destroy').select2({
+            placeholder: "Выберите роли",
+            allowClear: true,
+            dropdownCssClass: "select2-dropdown-custom",
+            width: '100%',
+            templateResult: formatRoleOption,
+            templateSelection: formatRoleSelection
+        });
+    }, 100);
+}
+
+// Select2 Formatting Functions
+function formatRoleOption(role) {
+    if (!role.id) {
+        return role.text;
+    }
+    
+    const $role = $(role.element);
+    const color = $role.data('color') || '#99AAB5';
+    
+    return $(`<span style="color: ${color}; display: flex; align-items: center;">
+                <i class="fas fa-user-tag mr-2"></i>
+                ${role.text}
+              </span>`);
+}
+
+function formatRoleSelection(role) {
+    if (!role.id) {
+        return role.text;
+    }
+    
+    const $role = $(role.element);
+    const color = $role.data('color') || '#99AAB5';
+    
+    return $(`<span style="color: ${color};">${role.text}</span>`);
+}
+
+// Notification System
+function showNotification(message, type = 'info') {
+    // Remove existing notifications
+    const existingNotifications = document.querySelectorAll('.notification');
+    existingNotifications.forEach(notification => {
+        notification.classList.add('notification-hide');
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+            }
+        }, 300);
+    });
+    
+    const notification = document.createElement('div');
+    notification.className = `notification notification-${type}`;
+    notification.innerHTML = `
+        <div class="notification-icon">
+            <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+        </div>
+        <div class="notification-content">${message}</div>
+        <button class="notification-close"><i class="fas fa-times"></i></button>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Auto-hide notification after 3 seconds
+    const timeout = setTimeout(() => {
+        notification.classList.add('notification-hide');
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+            }
+        }, 300);
+    }, 3000);
+    
+    // Close notification manually
+    notification.querySelector('.notification-close').addEventListener('click', () => {
+        clearTimeout(timeout);
+        notification.classList.add('notification-hide');
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+            }
+        }, 300);
+    });
+}
+
+// Data Update Functions
+function updateChannel(key, value) {
+    const selectElement = document.querySelector(`select[name="${key}"]`);
+    if (selectElement) {
+        selectElement.disabled = true;
+    }
+    
+    fetch(`/servers/<%= guildID %>/updateChannel`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key, value })
+    }).then(response => {
+        if (!response.ok) {
+            throw new Error('Ошибка сервера');
+        }
+        return response.json();
+    })
+    .then(data => {
+        showNotification('Канал обновлен успешно', 'success');
+    })
+    .catch(error => {
+        showNotification('Ошибка обновления канала: ' + error.message, 'error');
+        console.error('Error updating channel:', error);
+    })
+    .finally(() => {
+        if (selectElement) {
+            selectElement.disabled = false;
+        }
+    });
+}
+
+function updateRole(key, value) {
+    const selectElement = document.querySelector(`select[name="${key}"]`);
+    if (selectElement) {
+        selectElement.disabled = true;
+    }
+    
+    fetch(`/servers/<%= guildID %>/updateRole`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key, value })
+    }).then(response => {
+        if (!response.ok) {
+            throw new Error('Ошибка сервера');
+        }
+        return response.json();
+    })
+    .then(data => {
+        showNotification('Роль обновлена успешно', 'success');
+        // Update role circle color if needed
+        const roleCircle = document.querySelector(`#role-key-${key}`).closest('.role').querySelector('.role-circle');
+        if (roleCircle && data.roleColor) {
+            roleCircle.style.backgroundColor = data.roleColor;
+        }
+    })
+    .catch(error => {
+        showNotification('Ошибка обновления роли: ' + error.message, 'error');
+        console.error('Error updating role:', error);
+    })
+    .finally(() => {
+        if (selectElement) {
+            selectElement.disabled = false;
+        }
+    });
+}
+
+function updateMultiRole(key, values) {
+    const selectElement = document.querySelector(`select[data-role-key="${key}"]`);
+    if (selectElement) {
+        selectElement.disabled = true;
+    }
+    
+    fetch(`/servers/<%= guildID %>/updateMultiRole`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key, values })
+    }).then(response => {
+        if (!response.ok) {
+            throw new Error('Ошибка сервера');
+        }
+        return response.json();
+    })
+    .then(data => {
+        showNotification('Роли обновлены успешно', 'success');
+    })
+    .catch(error => {
+        showNotification('Ошибка обновления ролей: ' + error.message, 'error');
+        console.error('Error updating multi-role:', error);
+    })
+    .finally(() => {
+        if (selectElement) {
+            selectElement.disabled = false;
+        }
+    });
+}
+
+function updateSwitch(key, value) {
+    const switchInput = document.querySelector(`#switch-item-${key} input[type="checkbox"]`);
+    if (switchInput) {
+        switchInput.disabled = true;
+    }
+    
+    fetch(`/servers/<%= guildID %>/updateSwitch`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key, value })
+    }).then(response => {
+        if (!response.ok) {
+            throw new Error('Ошибка сервера');
+        }
+        return response.json();
+    })
+    .then(data => {
+        const statusText = document.querySelector(`#switch-item-${key} .switch-status-text`);
+        
+        statusText.className = `switch-status-text ${value ? 'status-active' : 'status-inactive'}`;
+        showNotification('Переключатель обновлен успешно', 'success');
+    })
+    .catch(error => {
+        // Revert switch to original state on error
+        if (switchInput) {
+            switchInput.checked = !value;
+        }
+        showNotification('Ошибка обновления переключателя: ' + error.message, 'error');
+        console.error('Error updating switch:', error);
+    })
+    .finally(() => {
+        if (switchInput) {
+            switchInput.disabled = false;
+        }
+    });
+}
+
+// Initialize multi-select elements with Select2
+function initializeMultiSelects() {
+    // Array of role keys that should use multi-select
+    const multiSelectRoles = [
+      'tickets', 'rolesGladm', 'manageBot', 'mutes', 'bans', 'kicks', 'unmutes', 
+      'unbans', 'getlogs', 'economy', 'management', 'famcreate', 'snews', 
+      'mroles', 'bform', 'antiSliv', 'vips', 'lvlrole'
+    ];
+    
+    // Loop through each role key
+    multiSelectRoles.forEach(roleKey => {
+      const originalSelect = document.querySelector(`select[data-role-key="${roleKey}"]`);
+      if (!originalSelect) return;
+      
+      // Get the parent container
+      const parentContainer = originalSelect.closest('.multi-select-container');
+      if (!parentContainer) return;
+      
+      // Hide the original select
+      originalSelect.style.display = 'none';
+      
+      // Create our custom select container
+      const hsSelectContainer = document.createElement('div');
+      hsSelectContainer.className = 'hs-select-container';
+      
+      // Create toggle button
+      const toggleButton = document.createElement('div');
+      toggleButton.className = 'hs-select-toggle';
+      toggleButton.setAttribute('data-role-key', roleKey);
+      toggleButton.innerHTML = '<div class="selected-tags"></div><div class="toggle-arrow"><i class="fas fa-chevron-down"></i></div>';
+      
+      // Create dropdown
+      const dropdown = document.createElement('div');
+      dropdown.className = 'hs-select-dropdown';
+      
+      // Add search input
+      const searchInput = document.createElement('input');
+      searchInput.type = 'text';
+      searchInput.className = 'hs-select-search';
+      searchInput.placeholder = 'Поиск...';
+      dropdown.appendChild(searchInput);
+      
+      // Add options container
+      const optionsContainer = document.createElement('div');
+      optionsContainer.className = 'hs-select-options';
+      dropdown.appendChild(optionsContainer);
+      
+      // Add all options from the original select
+      const options = Array.from(originalSelect.options);
+      options.forEach(option => {
+        if (!option.value) return; // Skip placeholder option
+        
+        const optionElement = document.createElement('div');
+        optionElement.className = 'hs-select-option';
+        optionElement.setAttribute('data-value', option.value);
+        optionElement.setAttribute('data-color', option.getAttribute('data-color') || '#99AAB5');
+        
+        // Check if option is selected
+        if (option.selected) {
+          optionElement.classList.add('selected');
+        }
+        
+        optionElement.innerHTML = `
+          <span style="color: ${option.getAttribute('data-color') || '#99AAB5'}">
+            <i class="fas fa-user-tag mr-2"></i> ${option.textContent.trim()}
+          </span>
+          <span class="hs-select-option-checkmark">
+            <i class="fas fa-check"></i>
+          </span>
+        `;
+        optionsContainer.appendChild(optionElement);
+      });
+      
+      // Append elements to container
+      hsSelectContainer.appendChild(toggleButton);
+      hsSelectContainer.appendChild(dropdown);
+      
+      // Replace the original select with our custom implementation
+      parentContainer.appendChild(hsSelectContainer);
+      
+      // Update the selected tags display
+      updateSelectedTags(roleKey);
+      
+      // Set up event listeners
+      setupMultiSelectEvents(roleKey);
+    });
+  }
+
+    // Function to update the display of selected tags
+    function updateSelectedTags(roleKey) {
+    const originalSelect = document.querySelector(`select[data-role-key="${roleKey}"]`);
+    const toggleButton = document.querySelector(`.hs-select-toggle[data-role-key="${roleKey}"]`);
+    if (!originalSelect || !toggleButton) return;
+    
+    const selectedTagsContainer = toggleButton.querySelector('.selected-tags');
+    selectedTagsContainer.innerHTML = '';
+    
+    // Get selected options
+    const selectedOptions = Array.from(originalSelect.selectedOptions);
+    
+    if (selectedOptions.length === 0) {
+      selectedTagsContainer.innerHTML = '<span class="placeholder">Выберите роли</span>';
+    } else {
+      // Create tag for each selected option
+      selectedOptions.forEach(option => {
+        const tag = document.createElement('span');
+        tag.className = 'hs-select-tag';
+        tag.setAttribute('data-value', option.value);
+        tag.style.color = option.getAttribute('data-color') || '#99AAB5';
+        
+        tag.innerHTML = `
+          ${option.textContent.trim()}
+          <span class="hs-select-tag-remove" data-value="${option.value}">
+            <i class="fas fa-times"></i>
+          </span>
+        `;
+        selectedTagsContainer.appendChild(tag);
+      });
+    }
+  }
+  
+  // Set up event listeners for our custom select
+  function setupMultiSelectEvents(roleKey) {
+    const originalSelect = document.querySelector(`select[data-role-key="${roleKey}"]`);
+    const toggleButton = document.querySelector(`.hs-select-toggle[data-role-key="${roleKey}"]`);
+    const dropdown = toggleButton.nextElementSibling;
+    const searchInput = dropdown.querySelector('.hs-select-search');
+    const options = dropdown.querySelectorAll('.hs-select-option');
+    
+    // Toggle dropdown
+    toggleButton.addEventListener('click', (e) => {
+      // Don't toggle if clicking on a remove button
+      if (e.target.closest('.hs-select-tag-remove')) return;
+      
+      dropdown.classList.toggle('show');
+      if (dropdown.classList.contains('show')) {
+        searchInput.focus();
+      }
+    });
+    
+    // Handle option clicks
+    options.forEach(option => {
+      option.addEventListener('click', () => {
+        const value = option.getAttribute('data-value');
+        const selectOption = originalSelect.querySelector(`option[value="${value}"]`);
+        
+        // Toggle selection
+        selectOption.selected = !selectOption.selected;
+        option.classList.toggle('selected');
+        
+        // Update display
+        updateSelectedTags(roleKey);
+        
+        // Trigger change event on original select
+        const event = new Event('change');
+        originalSelect.dispatchEvent(event);
+      });
+    });
+    
+    // Handle search input
+    searchInput.addEventListener('input', () => {
+      const searchTerm = searchInput.value.toLowerCase();
+      let hasResults = false;
+      
+      options.forEach(option => {
+        const text = option.textContent.toLowerCase();
+        if (text.includes(searchTerm)) {
+          option.style.display = '';
+          hasResults = true;
+        } else {
+          option.style.display = 'none';
+        }
+      });
+      
+      // Show "no results" message if needed
+      const existingNoResults = dropdown.querySelector('.no-results');
+      if (!hasResults) {
+        if (!existingNoResults) {
+          const noResults = document.createElement('div');
+          noResults.className = 'no-results';
+          noResults.textContent = 'Ничего не найдено';
+          dropdown.appendChild(noResults);
+        }
+      } else if (existingNoResults) {
+        dropdown.removeChild(existingNoResults);
+      }
+    });
+    
+    // Handle tag removal
+    toggleButton.addEventListener('click', (e) => {
+      const removeButton = e.target.closest('.hs-select-tag-remove');
+      if (!removeButton) return;
+      
+      e.stopPropagation(); // Prevent dropdown from toggling
+      
+      const value = removeButton.getAttribute('data-value');
+      const selectOption = originalSelect.querySelector(`option[value="${value}"]`);
+      const optionElement = dropdown.querySelector(`.hs-select-option[data-value="${value}"]`);
+      
+      // Update selection
+      selectOption.selected = false;
+      if (optionElement) {
+        optionElement.classList.remove('selected');
+      }
+      
+      // Update display
+      updateSelectedTags(roleKey);
+      
+      // Trigger change event on original select
+      const event = new Event('change');
+      originalSelect.dispatchEvent(event);
+    });
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target) && !toggleButton.contains(e.target)) {
+        dropdown.classList.remove('show');
+      }
+    });
+    
+    // Handle keyboard navigation
+    dropdown.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        dropdown.classList.remove('show');
+      }
+    });
+  }
+  
+  // Update the document ready function to call our initialization
+  document.addEventListener("DOMContentLoaded", function() {
+    // Apply saved theme
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") {
+      body.classList.add("dark");
+      darkLight.classList.replace("bx-sun", "bx-moon");
+    } else {
+      body.classList.remove("dark");
+      darkLight.classList.replace("bx-moon", "bx-sun");
+    }
+    
+    // Initialize Select2 controls
+    // Remove the old Select2 initialization and use our custom one instead
+    initializeMultiSelects();
+    
+    // Initialize confirmation buttons
+    const startConfirmationButtons = document.querySelectorAll(".start-confirmation");
+    startConfirmationButtons.forEach(button => {
+      button.addEventListener("click", function() {
+        const targetFormId = button.getAttribute("data-target");
+        const form = document.querySelector(targetFormId);
+        form.style.display = "block";
+        document.body.appendChild(createBackgroundOverlay());
+      });
+    });
+    
+    // Close form when clicking outside
+    document.addEventListener("mousedown", function(event) {
+      const forms = document.querySelectorAll(".confirmation-form");
+      let clickedInsideForm = false;
+      
+      forms.forEach(form => {
+        if (form.contains(event.target)) {
+          clickedInsideForm = true;
+        }
+      });
+      
+      if (!clickedInsideForm) {
+        forms.forEach(form => {
+          form.style.display = "none";
+          const backgroundOverlay = document.querySelector(".blur-background");
+          if (backgroundOverlay) {
+            backgroundOverlay.parentNode.removeChild(backgroundOverlay);
+          }
+        });
+      }
+    });
+    
+    // Apply translations
+    translatePage();
+  });
+
+// Event Listeners
+document.addEventListener("DOMContentLoaded", function() {
+    // Apply saved theme
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") {
+        body.classList.add("dark");
+        darkLight.classList.replace("bx-sun", "bx-moon");
+    } else {
+        body.classList.remove("dark");
+        darkLight.classList.replace("bx-moon", "bx-sun");
+    }
+    
+    // Initialize Select2 controls
+    initializeMultiSelects();
+    
+    // Initialize confirmation buttons
+    const startConfirmationButtons = document.querySelectorAll(".start-confirmation");
+    startConfirmationButtons.forEach(button => {
+        button.addEventListener("click", function() {
+            const targetFormId = button.getAttribute("data-target");
+            const form = document.querySelector(targetFormId);
+            form.style.display = "block";
+            document.body.appendChild(createBackgroundOverlay());
+        });
+    });
+    
+    // Close form when clicking outside
+    document.addEventListener("mousedown", function(event) {
+        const forms = document.querySelectorAll(".confirmation-form");
+        let clickedInsideForm = false;
+        
+        forms.forEach(form => {
+            if (form.contains(event.target)) {
+                clickedInsideForm = true;
+            }
+        });
+        
+        if (!clickedInsideForm) {
+            forms.forEach(form => {
+                form.style.display = "none";
+                const backgroundOverlay = document.querySelector(".blur-background");
+                if (backgroundOverlay) {
+                    backgroundOverlay.parentNode.removeChild(backgroundOverlay);
+                }
+            });
+        }
+    });
+    
+    // Apply translations
+    translatePage();
+});
+
+// Sidebar Event Listeners
+sidebarOpen.addEventListener("click", () => sidebar.classList.toggle("close"));
+sidebarClose.addEventListener("click", () => {
+    sidebar.classList.add("close", "hoverable");
+});
+sidebarExpand.addEventListener("click", () => {
+    sidebar.classList.remove("close", "hoverable");
+});
+
+sidebar.addEventListener("mouseenter", () => {
+    if (sidebar.classList.contains("hoverable")) {
+        sidebar.classList.remove("close");
+    }
+});
+sidebar.addEventListener("mouseleave", () => {
+    if (sidebar.classList.contains("hoverable")) {
+        sidebar.classList.add("close");
+    }
+});
+
+// Theme toggle event listener
+darkLight.addEventListener("click", toggleTheme);
+
+// Submenu toggle
+submenuItems.forEach((item, index) => {
+    item.addEventListener("click", () => {
+        item.classList.toggle("show_submenu");
+        submenuItems.forEach((item2, index2) => {
+            if (index !== index2) {
+                item2.classList.remove("show_submenu");
+            }
+        });
+    });
+});
+
+// Handle responsive sidebar
+if (window.innerWidth < 768) {
+    sidebar.classList.add("close");
+} else {
+    sidebar.classList.remove("close");
+}
+
+// Notification bell events
+bellIcon.addEventListener("click", function() {
+    popup.style.display = "block";
+});
+
+document.getElementById("closePopup").addEventListener("click", function() {
+    popup.style.display = "none";
+});
+  </script>
+</body>
+</html>

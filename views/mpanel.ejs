@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/mpanel.css">
+    <title>Keeper Mod | Панель модерации</title>
+</head>
+<body>
+    <!-- Навигационная панель -->
+    <nav class="navbar">
+        <div class="navbar__logo">
+            <i class="bx bx-menu" id="sidebarToggle"></i>
+            <a href="/" class="logo__link">
+                <img src="https://i.imgur.com/lhJUABf.png" alt="Keeper Inc." class="logo__image">
+                <span class="logo__title">Moderator Panel</span>
+            </a>
+        </div>
+
+        <div class="navbar__actions">
+            <button class="action__button" id="darkLightToggle">
+                <i class="bx bx-sun" id="themeIcon"></i>
+            </button>
+            <div class="notification__wrapper">
+                <button class="action__button" id="notificationButton">
+                    <i class="bx bx-bell"></i>
+                    <span class="notification__badge">1</span>
+                </button>
+                <div class="notification__dropdown" id="notificationDropdown">
+                    <div class="notification__header">
+                        <h3>Уведомления</h3>
+                        <button class="notification__close" id="closeNotifications">&times;</button>
+                    </div>
+                    <div class="notification__content">
+                        <div class="notification__item">
+                            <i class="bx bx-info-circle"></i>
+                            <div class="notification__text">
+                                <p>Добро пожаловать в обновленную панель модерации</p>
+                                <span class="notification__time">Сейчас</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="/profile" class="profile__link">
+                <img src="<%= avatarUrl %>" alt="Профиль" class="profile__image">
+            </a>
+        </div>
+    </nav>
+
+    <!-- Боковая панель -->
+    <aside class="sidebar">
+        <div class="sidebar__content">
+            <div class="sidebar__header">
+                <img src="https://i.imgur.com/lhJUABf.png" alt="Keeper" class="sidebar__logo">
+                <h1 class="sidebar__title">Keeper</h1>
+            </div>
+            
+            <ul class="sidebar__menu">
+                <li class="menu__item">
+                    <a href="/main" class="menu__link <%= currentPath === '/main' ? 'active' : '' %>">
+                        <i class="bx bx-home-alt"></i>
+                        <span>Главная</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a href="/profile" class="menu__link <%= currentPath === '/profile' ? 'active' : '' %>">
+                        <i class="bx bx-user"></i>
+                        <span>Профиль</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a href="https://logs.keeper-nexus.com" class="menu__link <%= currentPath === '/logs' ? 'active' : '' %>">
+                        <i class="bx bx-list-ul"></i>
+                        <span>Логи Discord</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a href="/inactive-form" class="menu__link <%= currentPath === '/inactive-form' ? 'active' : '' %>">
+                        <i class="bx bx-time"></i>
+                        <span>Неактивы</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a href="/gmpanel" class="menu__link <%= currentPath === '/gmpanel' ? 'active' : '' %>">
+                        <i class="bx bx-crown"></i>
+                        <span>Панель Гл. Мод.</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a href="/verified-moderators" class="menu__link <%= currentPath === '/verified-moderators' ? 'active' : '' %>">
+                        <i class="bx bx-check-shield"></i>
+                        <span>Вериф. Аккаунты</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a href="/settings" class="menu__link <%= currentPath === '/settings' ? 'active' : '' %>">
+                        <i class="bx bx-cog"></i>
+                        <span>Настройки</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar__footer">
+                <button class="sidebar__button" id="sidebarPin">
+                    <i class="bx bx-pin"></i>
+                    <span>Закрепить</span>
+                </button>
+                <button class="sidebar__button" id="sidebarUnpin">
+                    <i class="bx bx-unpin"></i>
+                    <span>Открепить</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Уведомления -->
+    <% if (notification) { %>
+    <div class="toast <%= notification.type === 'success' ? 'toast--success' : 'toast--error' %>">
+        <div class="toast__icon">
+            <% if (notification.type === 'success') { %>
+                <i class="bx bx-check"></i>
+            <% } else { %>
+                <i class="bx bx-x"></i>
+            <% } %>
+        </div>
+        <div class="toast__content">
+            <p><%= notification.message %></p>
+        </div>
+        <div class="toast__timer">
+            <div class="toast__progress"></div>
+        </div>
+    </div>
+    <% } %>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="content__header">
+            <h1 class="content__title">Панель модерации</h1>
+            <div class="content__actions">
+                <button class="action__button">
+                    <i class="bx bx-refresh"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-card__header">
+                <div class="profile-card__avatar">
+                    <img src="<%= avatarUrl %>" alt="<%= muser.serverNickname %>">
+                </div>
+                <div class="profile-card__info">
+                    <h2 class="profile-card__name"><%= muser.serverNickname %></h2>
+                    <span class="profile-card__role"><%= muser.post %></span>
+                </div>
+            </div>
+            
+            <div class="profile-card__body">
+                <div class="profile-card__stats">
+                    <div class="stat" id="bonusReputation">
+                        <div class="stat__icon">
+                            <i class="bx bx-star"></i>
+                        </div>
+                        <div class="stat__content">
+                            <h3 class="stat__title">Бонусная репутация</h3>
+                            <span class="stat__value"><%= muser.bonus %></span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat" id="vigTrigger">
+                        <div class="stat__icon stat__icon--warning">
+                            <i class="bx bx-error"></i>
+                        </div>
+                        <div class="stat__content">
+                            <h3 class="stat__title">Строгие выговоры</h3>
+                            <span class="stat__value"><%= muser.vig %>/3</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat" id="predTrigger">
+                        <div class="stat__icon stat__icon--info">
+                            <i class="bx bx-message-alt-x"></i>
+                        </div>
+                        <div class="stat__content">
+                            <h3 class="stat__title">Устные выговоры</h3>
+                            <span class="stat__value"><%= muser.pred %>/3</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-card__footer">
+                    <div class="profile-card__social">
+                        <a href="<%= muser.vk %>" class="social__link">
+                            <i class="fab fa-vk"></i>
+                        </a>
+                        <a href="<%= muser.fa %>" class="social__link">
+                            <img src="https://i.imgur.com/lhJUABf.png" alt="keeper logo">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальные окна -->
+    <div class="modal" id="reputationModal">
+        <div class="modal__overlay"></div>
+        <div class="modal__container">
+            <div class="modal__header">
+                <h2 class="modal__title">Изменить репутацию</h2>
+                <button class="modal__close" id="closeReputationModal">&times;</button>
+            </div>
+            <div class="modal__content">
+                <form id="reputationForm" method="POST" action="/reputation/<%= muser.userID %>" class="form">
+                    <div class="form__group">
+                        <label for="repAmount" class="form__label">Количество:</label>
+                        <input type="number" name="amount" id="repAmount" required class="form__input">
+                    </div>
+                    <div class="form__group">
+                        <label for="repReason" class="form__label">Причина:</label>
+                        <textarea name="reason" id="repReason" required class="form__textarea"></textarea>
+                    </div>
+                    <button type="submit" class="form__button">Сохранить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="vigModal">
+        <div class="modal__overlay"></div>
+        <div class="modal__container">
+            <div class="modal__header">
+                <h2 class="modal__title">Изменить строгие выговоры</h2>
+                <button class="modal__close" id="closeVigModal">&times;</button>
+            </div>
+            <div class="modal__content">
+                <form id="vigForm" method="POST" action="/vig/<%= muser.userID %>" class="form">
+                    <div class="form__group">
+                        <label for="vigAmount" class="form__label">Количество:</label>
+                        <input type="number" name="amount" id="vigAmount" required class="form__input">
+                    </div>
+                    <div class="form__group">
+                        <label for="vigReason" class="form__label">Причина:</label>
+                        <textarea name="reason" id="vigReason" required class="form__textarea"></textarea>
+                    </div>
+                    <button type="submit" class="form__button">Сохранить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="predModal">
+        <div class="modal__overlay"></div>
+        <div class="modal__container">
+            <div class="modal__header">
+                <h2 class="modal__title">Изменить устные выговоры</h2>
+                <button class="modal__close" id="closePredModal">&times;</button>
+            </div>
+            <div class="modal__content">
+                <form id="predForm" method="POST" action="/pred/<%= muser.userID %>" class="form">
+                    <div class="form__group">
+                        <label for="predAmount" class="form__label">Количество:</label>
+                        <input type="number" name="amount" id="predAmount" required class="form__input">
+                    </div>
+                    <div class="form__group">
+                        <label for="predReason" class="form__label">Причина:</label>
+                        <textarea name="reason" id="predReason" required class="form__textarea"></textarea>
+                    </div>
+                    <button type="submit" class="form__button">Сохранить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Темная/светлая тема
+            const body = document.querySelector('body');
+            const themeToggle = document.getElementById('darkLightToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            
+            // Применение сохраненной темы
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-theme');
+                themeIcon.classList.replace('bx-sun', 'bx-moon');
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark-theme');
+                
+                if (body.classList.contains('dark-theme')) {
+                    themeIcon.classList.replace('bx-sun', 'bx-moon');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.replace('bx-moon', 'bx-sun');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            // Боковая панель
+            const sidebar = document.querySelector('.sidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const sidebarPin = document.getElementById('sidebarPin');
+            const sidebarUnpin = document.getElementById('sidebarUnpin');
+            
+            sidebarToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('collapsed');
+            });
+            
+            sidebarPin.addEventListener('click', () => {
+                sidebar.classList.remove('collapsed');
+                sidebar.classList.remove('hoverable');
+                localStorage.setItem('sidebarState', 'pinned');
+            });
+            
+            sidebarUnpin.addEventListener('click', () => {
+                sidebar.classList.add('collapsed');
+                sidebar.classList.add('hoverable');
+                localStorage.setItem('sidebarState', 'unpinned');
+            });
+            
+            // Применение сохраненного состояния боковой панели
+            const sidebarState = localStorage.getItem('sidebarState');
+            if (sidebarState === 'unpinned') {
+                sidebar.classList.add('collapsed');
+                sidebar.classList.add('hoverable');
+            }
+            
+            // Ховер на боковой панели
+            sidebar.addEventListener('mouseenter', () => {
+                if (sidebar.classList.contains('hoverable')) {
+                    sidebar.classList.remove('collapsed');
+                }
+            });
+            
+            sidebar.addEventListener('mouseleave', () => {
+                if (sidebar.classList.contains('hoverable')) {
+                    sidebar.classList.add('collapsed');
+                }
+            });
+            
+            // Уведомления
+            const notificationButton = document.getElementById('notificationButton');
+            const notificationDropdown = document.getElementById('notificationDropdown');
+            const closeNotifications = document.getElementById('closeNotifications');
+            
+            notificationButton.addEventListener('click', () => {
+                notificationDropdown.classList.toggle('show');
+            });
+            
+            closeNotifications.addEventListener('click', () => {
+                notificationDropdown.classList.remove('show');
+            });
+            
+            // Закрытие дропдауна по клику вне
+            document.addEventListener('click', (e) => {
+                if (!notificationButton.contains(e.target) && !notificationDropdown.contains(e.target)) {
+                    notificationDropdown.classList.remove('show');
+                }
+            });
+            
+            // Таймер уведомления
+            const toast = document.querySelector('.toast');
+            if (toast) {
+                const progress = toast.querySelector('.toast__progress');
+                
+                let width = 100;
+                const timer = setInterval(() => {
+                    width -= 2;
+                    progress.style.width = width + '%';
+                    
+                    if (width <= 0) {
+                        clearInterval(timer);
+                        toast.classList.add('hide');
+                        setTimeout(() => {
+                            toast.remove();
+                        }, 300);
+                    }
+                }, 100);
+            }
+            
+            // Модальные окна
+            // Репутация
+            const bonusReputation = document.getElementById('bonusReputation');
+            const reputationModal = document.getElementById('reputationModal');
+            const closeReputationModal = document.getElementById('closeReputationModal');
+            
+            bonusReputation.addEventListener('click', () => {
+                reputationModal.classList.add('show');
+            });
+            
+            closeReputationModal.addEventListener('click', () => {
+                reputationModal.classList.remove('show');
+            });
+            
+            // Строгие выговоры
+            const vigTrigger = document.getElementById('vigTrigger');
+            const vigModal = document.getElementById('vigModal');
+            const closeVigModal = document.getElementById('closeVigModal');
+            
+            vigTrigger.addEventListener('click', () => {
+                vigModal.classList.add('show');
+            });
+            
+            closeVigModal.addEventListener('click', () => {
+                vigModal.classList.remove('show');
+            });
+            
+            // Устные выговоры
+            const predTrigger = document.getElementById('predTrigger');
+            const predModal = document.getElementById('predModal');
+            const closePredModal = document.getElementById('closePredModal');
+            
+            predTrigger.addEventListener('click', () => {
+                predModal.classList.add('show');
+            });
+            
+            closePredModal.addEventListener('click', () => {
+                predModal.classList.remove('show');
+            });
+            
+            // Закрытие модалок по клику на оверлей
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                const overlay = modal.querySelector('.modal__overlay');
+                overlay.addEventListener('click', () => {
+                    modal.classList.remove('show');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

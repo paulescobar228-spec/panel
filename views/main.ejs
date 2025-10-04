@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keeper Inc. | Панель модерации</title>
+    <link rel="shortcut icon" href="https://i.imgur.com/lhJUABf.png" type="image/svg"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <!-- Навигационная панель -->
+    <nav class="navbar">
+        <div class="navbar__logo">
+            <i class="bx bx-menu sidebar-toggle" id="sidebarOpen"></i>
+            <a href="/" class="navbar__logo-link">
+                <img src="https://i.imgur.com/lhJUABf.png" alt="Keeper Inc. Logo" class="navbar__logo-image">
+                <span class="navbar__logo-text">Keeper Inc.</span>
+            </a>
+        </div>
+        
+        <div class="navbar__actions">
+            <button class="navbar__action-btn" id="darkLight">
+                <i class='bx bx-sun'></i>
+            </button>
+            
+            <div class="navbar__notifications">
+                <button class="navbar__action-btn" id="bellIcon">
+                    <i class='bx bx-bell'></i>
+                    <span class="notification-badge"></span>
+                </button>
+                <div id="notificationsPopup" class="notifications-popup">
+                    <div class="notifications-header">
+                        <h3>Уведомления</h3>
+                        <button id="closePopup" class="close-btn">
+                            <i class='bx bx-x'></i>
+                        </button>
+                    </div>
+                    <div class="notifications-content">
+                        <div class="notification-item">
+                            <i class='bx bx-info-circle'></i>
+                            <p>Добро пожаловать в обновленную панель модерации</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="/profile" class="navbar__profile">
+                <img src="<%= avatarUrl %>" alt="Профиль" class="navbar__profile-image">
+            </a>
+        </div>
+    </nav>
+
+    <!-- Боковая панель -->
+    <aside class="sidebar">
+            
+            <div class="sidebar__menu">
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Основное</h3>
+                    <ul class="sidebar__nav">
+                        <li class="sidebar__nav-item">
+                            <a href="/main" class="sidebar__nav-link active">
+                                <i class="bx bx-home-alt"></i>
+                                <span>Главная</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/profile" class="sidebar__nav-link">
+                                <i class="bx bx-user"></i>
+                                <span>Профиль</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Модерация</h3>
+                    <ul class="sidebar__nav">
+                        <li class="sidebar__nav-item">
+                            <a href="https://logs.keeper-nexus.com" class="sidebar__nav-link">
+                                <i class="bx bx-list-ul"></i>
+                                <span>Логи Discord</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/inactive-form" class="sidebar__nav-link">
+                                <i class="bx bx-time-five"></i>
+                                <span>Неактивы</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/gmpanel" class="sidebar__nav-link">
+                                <i class="bx bx-shield"></i>
+                                <span>Панель Гл. Мод.</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/verified-moderators" class="sidebar__nav-link">
+                                <i class="bx bx-check-shield"></i>
+                                <span>Вериф. Аккаунты</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Настройки</h3>
+                    <ul class="sidebar__nav">
+                        <li class="sidebar__nav-item">
+                            <a href="/settings" class="sidebar__nav-link">
+                                <i class="bx bx-cog"></i>
+                                <span>Настройки</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="sidebar__footer">
+                <button class="sidebar__pin-btn" id="pinSidebar">
+                    <i class='bx bx-pin'></i>
+                    <span>Закрепить</span>
+                </button>
+                <button class="sidebar__unpin-btn" id="unpinSidebar">
+                    <i class='bx bx-unpin'></i>
+                    <span>Открепить</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Панель модерации</h1>
+            <p class="page-subtitle">Управление модерацией Keeper Inc.</p>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <a href="/profile" class="dashboard-card__inner">
+                    <div class="dashboard-card__icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="dashboard-card__content">
+                        <h3 class="dashboard-card__title">Мой профиль</h3>
+                        <p class="dashboard-card__description">Просмотр и редактирование личной информации</p>
+                    </div>
+                </a>
+            </div>
+        	
+        	<div class="dashboard-card">
+                <a href="/moderstats" class="dashboard-card__inner">
+                    <div class="dashboard-card__icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="dashboard-card__content">
+                        <h3 class="dashboard-card__title">Статистика всей модерации</h3>
+                        <p class="dashboard-card__description">Вывод статистики всей модерации</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="dashboard-card">
+                <a href="/inactive-form" class="dashboard-card__inner">
+                    <div class="dashboard-card__icon">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <div class="dashboard-card__content">
+                        <h3 class="dashboard-card__title">Заявка на неактив</h3>
+                        <p class="dashboard-card__description">Подача заявления на временное отсутствие</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="dashboard-card">
+                <a href="https://logs.keeper-nexus.com" class="dashboard-card__inner">
+                    <div class="dashboard-card__icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="dashboard-card__content">
+                        <h3 class="dashboard-card__title">Логи Discord</h3>
+                        <p class="dashboard-card__description">Просмотр действий модераторов и событий</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="dashboard-card">
+                <a href="/gmpanel" class="dashboard-card__inner">
+                    <div class="dashboard-card__icon highlight">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="dashboard-card__content">
+                        <h3 class="dashboard-card__title">Панель главной модерации</h3>
+                        <p class="dashboard-card__description">Расширенные инструменты для главных модераторов</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="dashboard-card">
+                <a href="/settings" class="dashboard-card__inner">
+                    <div class="dashboard-card__icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="dashboard-card__content">
+                        <h3 class="dashboard-card__title">Настройки аккаунта</h3>
+                        <p class="dashboard-card__description">Управление параметрами и безопасностью</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Скрипты -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Переменные для элементов интерфейса
+            const body = document.querySelector("body");
+            const darkLight = document.querySelector("#darkLight");
+            const sidebar = document.querySelector(".sidebar");
+            const sidebarOpen = document.querySelector("#sidebarOpen");
+            const pinSidebar = document.querySelector("#pinSidebar");
+            const unpinSidebar = document.querySelector("#unpinSidebar");
+            const bellIcon = document.querySelector("#bellIcon");
+            const notificationsPopup = document.querySelector("#notificationsPopup");
+            const closePopup = document.querySelector("#closePopup");
+            
+            // Переключение боковой панели
+            sidebarOpen.addEventListener("click", () => {
+                sidebar.classList.toggle("collapsed");
+            });
+            
+            // Закрепление/открепление боковой панели
+            pinSidebar.addEventListener("click", () => {
+                sidebar.classList.remove("collapsed", "hoverable");
+            });
+            
+            unpinSidebar.addEventListener("click", () => {
+                sidebar.classList.add("collapsed", "hoverable");
+            });
+            
+            // Поведение при наведении на боковую панель
+            sidebar.addEventListener("mouseenter", () => {
+                if (sidebar.classList.contains("hoverable")) {
+                    sidebar.classList.remove("collapsed");
+                }
+            });
+            
+            sidebar.addEventListener("mouseleave", () => {
+                if (sidebar.classList.contains("hoverable")) {
+                    sidebar.classList.add("collapsed");
+                }
+            });
+            
+            // Переключение темы
+            const savedTheme = localStorage.getItem("theme");
+            
+            if (savedTheme === "dark") {
+                body.classList.add("dark-theme");
+                darkLight.querySelector("i").classList.replace("bx-sun", "bx-moon");
+            }
+            
+            darkLight.addEventListener("click", () => {
+                body.classList.toggle("dark-theme");
+                
+                if (body.classList.contains("dark-theme")) {
+                    darkLight.querySelector("i").classList.replace("bx-sun", "bx-moon");
+                    localStorage.setItem("theme", "dark");
+                } else {
+                    darkLight.querySelector("i").classList.replace("bx-moon", "bx-sun");
+                    localStorage.setItem("theme", "light");
+                }
+            });
+            
+            // Управление уведомлениями
+            bellIcon.addEventListener("click", () => {
+                notificationsPopup.classList.toggle("show");
+            });
+            
+            closePopup.addEventListener("click", () => {
+                notificationsPopup.classList.remove("show");
+            });
+            
+            // Закрытие попапа при клике вне его
+            document.addEventListener("click", (e) => {
+                if (!bellIcon.contains(e.target) && !notificationsPopup.contains(e.target)) {
+                    notificationsPopup.classList.remove("show");
+                }
+            });
+            
+            // Адаптивное поведение при загрузке
+            if (window.innerWidth < 992) {
+                sidebar.classList.add("collapsed");
+            } else {
+                sidebar.classList.remove("collapsed");
+            }
+            
+            // Адаптивное поведение при изменении размера окна
+            window.addEventListener("resize", () => {
+                if (window.innerWidth < 992) {
+                    sidebar.classList.add("collapsed");
+                } else if (!sidebar.classList.contains("hoverable")) {
+                    sidebar.classList.remove("collapsed");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

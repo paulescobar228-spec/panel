@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настройки сервера</title>
+  <style>
+    .role {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .role-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+    .channel-group, .role-group {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Настройки сервера: <%= guildName %></h1>
+
+  <h2>Каналы</h2>
+  <% for (const [group, groupChannels] of Object.entries(channels)) { %>
+    <div class="channel-group">
+      <h3><%= group %></h3>
+      <ul>
+        <% for (const [key, name] of Object.entries(groupChannels)) { %>
+          <li><b><%= key %>:</b> <%= name %></li>
+        <% } %>
+      </ul>
+    </div>
+  <% } %>
+
+  <h2>Роли</h2>
+  <div class="role-group">
+    <% roles.forEach(role => { %>
+      <div class="role">
+        <div class="role-circle" style="background-color: <%= role.color %>"></div>
+        <span><b><%= role.key %>:</b> <%= role.name %></span>
+      </div>
+    <% }); %>
+  </div>
+
+  <h2>Переключатели</h2>
+  <ul>
+    <% for (const [key, value] of Object.entries(switches)) { %>
+      <li><b><%= key %>:</b> <%= value ? 'Активен' : 'Отключен' %></li>
+    <% } %>
+  </ul>
+</body>
+</html>

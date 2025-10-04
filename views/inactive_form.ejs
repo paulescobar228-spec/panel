@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://i.imgur.com/lhJUABf.png" type="image/svg"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+    <link rel="stylesheet" href="/css/inactive_f.css">
+    <title>Панель модерации | Неактивы</title>
+</head>
+<body>
+    <!-- Навигационная панель -->
+    <nav class="navbar">
+        <div class="navbar__logo">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="bx bx-menu"></i>
+            </button>
+            <a href="/" class="navbar__logo-link">
+                <img src="https://i.imgur.com/lhJUABf.png" alt="Keeper Inc. Logo" class="navbar__logo-image">
+                <span class="navbar__logo-text">Keeper Inc.</span>
+            </a>
+        </div>
+
+        <div class="navbar__actions">
+            <button class="navbar__action-btn" id="themeToggle">
+                <i class="bx bx-sun" id="themeIcon"></i>
+            </button>
+
+            <div class="navbar__notifications">
+                <button class="navbar__action-btn" id="notificationsToggle">
+                    <i class="bx bx-bell"></i>
+                    <span class="notification-badge"></span>
+                </button>
+                
+                <div class="notifications-popup" id="notificationsPopup">
+                    <div class="notifications-header">
+                        <h3>Уведомления</h3>
+                        <button class="close-btn" id="closeNotifications">
+                            <i class="bx bx-x"></i>
+                        </button>
+                    </div>
+                    <div class="notifications-content">
+                        <div class="notification-item">
+                            <i class="bx bx-info-circle"></i>
+                            <p>Добро пожаловать в обновленную панель модерации</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navbar__profile">
+                <a href="/profile">
+                    <img src="<%= avatarUrl %>" alt="Профиль" class="navbar__profile-image">
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Боковая панель -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar__content">
+            <div class="sidebar__menu">
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Основное</h3>
+                    <ul class="sidebar__menu-list">
+                        <li class="sidebar__nav-item">
+                            <a href="/main" class="sidebar__nav-link">
+                                <i class="bx bx-home-alt"></i>
+                                <span>Главная</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/profile" class="sidebar__nav-link">
+                                <i class="bx bx-user"></i>
+                                <span>Профиль</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Модерация</h3>
+                    <ul class="sidebar__menu-list">
+                        <li class="sidebar__nav-item">
+                            <a href="https://logs.keeper-nexus.com" class="sidebar__nav-link">
+                                <i class="bx bx-history"></i>
+                                <span>Логи Discord</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/inactive-form" class="sidebar__nav-link active">
+                                <i class="bx bx-time-five"></i>
+                                <span>Неактивы</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/gmpanel" class="sidebar__nav-link">
+                                <i class="bx bx-crown"></i>
+                                <span>Панель Гл. Мод.</span>
+                            </a>
+                        </li>
+                        <li class="sidebar__nav-item">
+                            <a href="/verified-moderators" class="sidebar__nav-link">
+                                <i class="bx bx-check-shield"></i>
+                                <span>Вериф. Аккаунты</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar__section">
+                    <h3 class="sidebar__section-title">Настройки</h3>
+                    <ul class="sidebar__menu-list">
+                        <li class="sidebar__nav-item">
+                            <a href="/settings" class="sidebar__nav-link">
+                                <i class="bx bx-cog"></i>
+                                <span>Настройки</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar__footer">
+                <button class="sidebar__pin-btn" id="pinSidebar">
+                    <i class="bx bx-pin"></i>
+                    <span>Закрепить</span>
+                </button>
+                <button class="sidebar__unpin-btn" id="unpinSidebar">
+                    <i class="bx bx-unpin"></i>
+                    <span>Открепить</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Оформление неактива</h1>
+            <p class="page-subtitle">Заполните форму для оформления периода неактивности</p>
+        </div>
+
+        <div class="card inactive-form-card">
+            <div class="card-body">
+                <form action="/submit-inactive" method="post" class="inactive-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate" class="form-label">
+                                <i class="bx bx-calendar"></i>
+                                Дата начала
+                            </label>
+                            <div class="input-group">
+                                <input type="text" id="startDate" name="startDate" class="form-control date-picker" placeholder="Выберите дату начала" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="endDate" class="form-label">
+                                <i class="bx bx-calendar-check"></i>
+                                Дата окончания
+                            </label>
+                            <div class="input-group">
+                                <input type="text" id="endDate" name="endDate" class="form-control date-picker" placeholder="Выберите дату окончания" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reason" class="form-label">
+                            <i class="bx bx-comment-detail"></i>
+                            Причина неактивности
+                        </label>
+                        <textarea id="reason" name="reason" class="form-control" placeholder="Укажите причину неактивности..." rows="4" required></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bx bx-send"></i>
+                            Отправить запрос
+                        </button>
+                        <button type="reset" class="btn btn-outline">
+                            <i class="bx bx-reset"></i>
+                            Сбросить
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Скрипты -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/ru.min.js"></script>
+    <script>
+        // Инициализация flatpickr для удобного выбора дат
+        flatpickr(".date-picker", {
+        dateFormat: "Y-m-d", // Изменено с "d.m.Y" на "Y-m-d"
+        locale: "ru",
+        minDate: "today",
+        allowInput: true
+    });
+        
+        // Получение сохраненной темы
+        const savedTheme = localStorage.getItem("theme");
+        const body = document.querySelector("body");
+        const themeIcon = document.getElementById("themeIcon");
+        
+        // Применяем сохраненную тему, если она есть
+        if (savedTheme === "dark") {
+            body.classList.add("dark-theme");
+            themeIcon.classList.replace("bx-sun", "bx-moon");
+        }
+        
+        // Переключение темы
+        document.getElementById("themeToggle").addEventListener("click", () => {
+            body.classList.toggle("dark-theme");
+            
+            if (body.classList.contains("dark-theme")) {
+                themeIcon.classList.replace("bx-sun", "bx-moon");
+                localStorage.setItem("theme", "dark");
+            } else {
+                themeIcon.classList.replace("bx-moon", "bx-sun");
+                localStorage.setItem("theme", "light");
+            }
+        });
+        
+        // Управление боковой панелью
+        const sidebar = document.getElementById("sidebar");
+        const sidebarToggle = document.getElementById("sidebarToggle");
+        const pinSidebar = document.getElementById("pinSidebar");
+        const unpinSidebar = document.getElementById("unpinSidebar");
+        
+        // Проверяем сохраненное состояние
+        const sidebarState = localStorage.getItem("sidebarState");
+        if (sidebarState === "collapsed") {
+            sidebar.classList.add("collapsed");
+        }
+        
+        sidebarToggle.addEventListener("click", () => {
+            sidebar.classList.toggle("show");
+        });
+        
+        pinSidebar.addEventListener("click", () => {
+            sidebar.classList.remove("collapsed");
+            localStorage.setItem("sidebarState", "expanded");
+        });
+        
+        unpinSidebar.addEventListener("click", () => {
+            sidebar.classList.add("collapsed");
+            localStorage.setItem("sidebarState", "collapsed");
+        });
+        
+        // Настройка адаптивности
+        window.addEventListener("resize", () => {
+            if (window.innerWidth < 992) {
+                sidebar.classList.remove("show");
+            }
+        });
+        
+        // Управление уведомлениями
+        const notificationsToggle = document.getElementById("notificationsToggle");
+        const notificationsPopup = document.getElementById("notificationsPopup");
+        const closeNotifications = document.getElementById("closeNotifications");
+        
+        notificationsToggle.addEventListener("click", () => {
+            notificationsPopup.classList.toggle("show");
+        });
+        
+        closeNotifications.addEventListener("click", () => {
+            notificationsPopup.classList.remove("show");
+        });
+        
+        // Закрываем уведомления при клике вне
+        document.addEventListener("click", (e) => {
+            if (!notificationsToggle.contains(e.target) && 
+                !notificationsPopup.contains(e.target)) {
+                notificationsPopup.classList.remove("show");
+            }
+        });
+    </script>
+</body>
+</html>

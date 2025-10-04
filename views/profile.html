@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap">
+    <link rel="stylesheet" href="/css/profile.css">
+    <title>Ошибка доступа | Профиль не подтвержден</title>
+</head>
+<body>
+    <div class="space-scene">
+        <!-- Космические элементы -->
+        <div class="moon">
+            <div class="moon__crater moon__crater--1"></div>
+            <div class="moon__crater moon__crater--2"></div>
+            <div class="moon__crater moon__crater--3"></div>
+        </div>
+
+        <!-- Звезды -->
+        <div class="stars">
+            <div class="star star--1"></div>
+            <div class="star star--2"></div>
+            <div class="star star--3"></div>
+            <div class="star star--4"></div>
+            <div class="star star--5"></div>
+        </div>
+
+        <!-- Астронавт -->
+        <div class="astronaut">
+            <div class="astronaut__body">
+                <div class="astronaut__backpack"></div>
+                <div class="astronaut__chest"></div>
+                <div class="astronaut__arm-left">
+                    <div class="astronaut__arm-left-1"></div>
+                    <div class="astronaut__arm-left-2"></div>
+                    <div class="astronaut__arm-thumb-left"></div>
+                    <div class="astronaut__wrist-left"></div>
+                </div>
+                <div class="astronaut__arm-right">
+                    <div class="astronaut__arm-right-1"></div>
+                    <div class="astronaut__arm-right-2"></div>
+                    <div class="astronaut__arm-thumb-right"></div>
+                    <div class="astronaut__wrist-right"></div>
+                </div>
+                <div class="astronaut__leg-left"></div>
+                <div class="astronaut__leg-right"></div>
+                <div class="astronaut__foot-left"></div>
+                <div class="astronaut__foot-right"></div>
+            </div>
+            
+            <div class="astronaut__head">
+                <canvas id="visor" width="60" height="60"></canvas>
+                <div class="astronaut__head-visor-flare astronaut__head-visor-flare--1"></div>
+                <div class="astronaut__head-visor-flare astronaut__head-visor-flare--2"></div>
+            </div>
+            
+            <div class="astronaut__cord">
+                <canvas id="cord" height="500" width="500"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Содержимое ошибки -->
+    <div class="error-container">
+        <div class="error-content">
+            <div class="error-header">
+                <h1 class="error-title">Ошибка!</h1>
+                <div class="error-subtitle"></div>
+            </div>
+            <p class="error-description">
+                Ваш аккаунт еще не подтвержден.<br>
+                Пожалуйста, обратитесь к главной модерации
+            </p>
+            <div class="error-actions">
+                <a href="/profile" class="btn btn-primary">Профиль</a>
+                <a href="/main" class="btn btn-secondary">На главную</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Логотип -->
+    <div class="logo">
+        <img src="https://i.imgur.com/lhJUABf.png" alt="Логотип">
+    </div>
+
+    <script>
+        // Функция для отрисовки визора астронавта
+        function drawVisor() {
+            const canvas = document.getElementById('visor');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.beginPath();
+            ctx.moveTo(5, 45);
+            ctx.bezierCurveTo(15, 64, 45, 64, 55, 45);
+            ctx.lineTo(55, 20);
+            ctx.bezierCurveTo(55, 15, 50, 10, 45, 10);
+            ctx.lineTo(15, 10);
+            ctx.bezierCurveTo(15, 10, 5, 10, 5, 20);
+            ctx.lineTo(5, 45);
+            
+            ctx.fillStyle = '#2f3640';
+            ctx.strokeStyle = '#f5f6fa';
+            ctx.fill();
+            ctx.stroke();
+        }
+
+        // Анимация шнура астронавта
+        const cordCanvas = document.getElementById('cord');
+        const ctx = cordCanvas.getContext('2d');
+
+        let y1 = 160;
+        let y2 = 100;
+        let y3 = 100;
+
+        let y1Forward = true;
+        let y2Forward = false;
+        let y3Forward = true;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            
+            ctx.beginPath();
+            ctx.moveTo(130, 170);
+            ctx.bezierCurveTo(250, y1, 345, y2, 400, y3);
+            
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = 8;
+            ctx.stroke();
+            
+            if (y1 === 100) y1Forward = true;
+            if (y1 === 300) y1Forward = false;
+            if (y2 === 100) y2Forward = true;
+            if (y2 === 310) y2Forward = false;
+            if (y3 === 100) y3Forward = true;
+            if (y3 === 317) y3Forward = false;
+            
+            y1Forward ? y1 += 1 : y1 -= 1;
+            y2Forward ? y2 += 1 : y2 -= 1;
+            y3Forward ? y3 += 1 : y3 -= 1;
+        }
+
+        // Инициализация анимаций
+        document.addEventListener('DOMContentLoaded', () => {
+            drawVisor();
+            animate();
+        });
+    </script>
+</body>
+</html>
